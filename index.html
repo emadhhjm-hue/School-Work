@@ -1321,7 +1321,7 @@ body{background-color:#E9EEF5;background-image:radial-gradient(1200px 600px at 0
      To change it: on the live site open the browser Console and run
        crypto.subtle.digest('SHA-256',new TextEncoder().encode('YOUR-NEW-CODE')).then(function(b){console.log(Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0');}).join(''));});
      then replace PASS_HASH below with the printed value. */
-  var PASS_HASH="875fee66cc9a07cd4fd72afd7fbdfbc9816e81bc5dd1c31d18716e64509793cc";
+  var PASS_HASH="e2ac33d59f63a614f8088241840edae8402a6055ed835165e4f37c3a69b50959";
   function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return b.toString(16).padStart(2,'0');}).join('');}
   function sha256(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);}
   function unlock(){var g=document.getElementById('passGate');if(g&&g.parentNode)g.parentNode.removeChild(g);try{sessionStorage.setItem('ican_unlocked','1');}catch(e){}}
