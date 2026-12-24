@@ -12756,6 +12756,61 @@ var CK=['I addressed all three writing prompts, clearly linked with transitions.
  'I used a variety of sentence structures: simple, compound and complex.','I used relevant academic vocabulary, enriched with idioms, phrasal verbs, adjectives, and/or adverbs.',
  'I supported my opinion with examples and details.','I checked spelling and punctuation mistakes.','I avoided unnecessary echoing and repetitions.','I avoided run-ons and comma-splices.'];
 var COLS=['TC','Str','Voc','Gr','S&P'];
+var MODELS={
+'c1|l78':{lab:['Introduction','Body 1 · Why businesses try so hard','Body 2 · Two techniques','Conclusion · Opinion + advice'],p:[
+"Getting your first pay is exciting, but before you spend all of it at the mall this weekend, it is worth understanding how shops and brands influence what you buy. Businesses work very hard to win our money, and most of their methods are hidden in plain sight.",
+"First, businesses try so hard because our brains are easy to influence. According to the reading \u201cWhy We Buy\u201d, the brain releases dopamine when we see something new, so we feel a small rush of pleasure. As a result, shoppers are attracted to the latest phones, trainers and fashions, even when their old ones still work perfectly.",
+"Two techniques are used again and again. The first is scarcity: a sign such as \u201conly two left\u201d creates urgency, so customers are pushed to decide quickly before they can think. The second is the power of brands and social proof. A trusted logo is often chosen even when two products are almost identical, and when we see many people buying something, we assume it must be good.",
+"In my opinion, scarcity is the most powerful technique, because it removes the time we need to compare prices and ask whether we really need the item. Therefore, my advice is simple: make a list before you go, wait a day before any big purchase, and remember that your money is spent best when you, not the advertisers, make the decision."]},
+'c2|l78':{lab:['Introduction','Body 1 · Why people search online','Body 2 · The dangers','Conclusion · Opinion + advice'],p:[
+"Your bad cough is worrying you, and the website selling a \u201cmiracle remedy\u201d looks like a quick answer. Before you buy it, however, it is important to understand both the benefits and the dangers of medical advice found online.",
+"First, it is easy to see why so many people search for health information on the internet. It is fast, free and available at any time, and millions of pages are shared every day by hospitals, doctors and patients. For a simple question, such as how much water to drink when you are ill, a quick search can save time.",
+"However, there are real dangers as well. Anyone can publish a website, so a lot of information is not checked by experts. Readers are often misled by confident claims and fake reviews, and some products are sold only to make money. Worse still, a person may delay seeing a doctor while a serious illness gets worse.",
+"In my opinion, online advice can be trusted only when it comes from official sources, such as the Ministry of Health or a hospital website, and when it is used to learn, not to diagnose. So please do not buy the remedy: book an appointment with a doctor, and use the internet afterwards to understand what the doctor tells you."]},
+'c2|l1516':{lab:['Introduction','Body 1 · Why exams cause stress','Body 2 · Two coping strategies','Conclusion · The best way'],p:[
+"Having three exams next week can feel overwhelming, and losing sleep only makes it worse. The good news is that exam stress can be managed with a few simple habits from the article.",
+"Exams cause stress because there is a lot to learn in a short time, and worrying about results keeps the mind busy at night. Not knowing where to start makes the problem feel even bigger.",
+"Two strategies can really help. First, planning a study schedule (B Organize) breaks the work into small, clear tasks, so you always know what to do next. Second, exercising every day, even walking for twenty minutes, reduces tension and helps you sleep better.",
+"In my opinion, the best way to manage exam stress is planning, because a clear timetable turns one big worry into many small steps. Start tonight by writing your plan, and you will feel calmer tomorrow."]},
+'c4|l78':{lab:['Introduction','Body 1 · Why our understanding changed','Body 2 · Two key findings','Conclusion · Opinion'],p:[
+"Many people still believe that each of us is either \u201cleft-brained\u201d or \u201cright-brained\u201d. However, the reading \u201cThe Human Brain \u2014 New Discoveries\u201d shows that scientists now understand the brain very differently.",
+"First, our understanding has changed because modern brain scans let researchers watch the living brain at work. These images show that both sides of the brain work together in almost every task, so the left/right-brain idea is a myth.",
+"In addition, two findings stand out. Memories are not perfect recordings; the brain rebuilds them each time we remember, which explains why false memories can feel completely real. Also, the teenage brain is still developing, especially the area that controls planning and risk.",
+"Overall, I find the teenage-brain finding the most useful, because it helps students understand their own decisions and reminds them that their brains keep changing and learning."]},
+'c5|l910':{lab:['Introduction','Body · Features','Conclusion · Opinion'],p:[
+"The hammerhead shark is one of the most unusual creatures in the ocean. Its strange appearance makes it easy to recognise, and scientists believe its shape helps it to survive.",
+"First of all, the shark\u2019s head is wide and flat, like a hammer. Its eyes are on each end of the head, so it can see above and below at the same time. Also, the hammerhead\u2019s skin is grey on top and white underneath, which helps it hide from prey. In addition, its tall fin and sharp teeth make it a strong hunter of fish and squid.",
+"In my opinion, the hammerhead shark is amazing because its body is perfectly designed for life in the sea. However, many hammerheads are in danger, so we should protect them."]},
+'c5|l1920':{lab:['Beginning · What we found','Middle · What we did next','Ending · How the story ends'],p:[
+"After hours of walking, we finally reached a small, green jungle next to a clear blue lake. The cold, fresh water tasted wonderful, and we filled every empty bottle from our old spaceship.",
+"Next, we explored the tall, purple trees around the lake. We found strange, round fruits that smelled like oranges, and our team\u2019s doctor checked that they were safe to eat. Then we built a simple, strong shelter from metal sheets and long branches, so we could sleep safely through the freezing Martian night.",
+"Three days later, a bright silver rescue ship appeared in the dusty orange sky. Some of us were happy to go home, but I felt sad to leave. Mars was no longer a frightening, empty planet; it had become our strange and beautiful new home."]},
+'c5|l2930':{lab:['Introduction · Hook + thesis','Body · First, Second, Last','Conclusion'],p:[
+"Have you ever wondered what is out there in space? Since the first satellite was launched in 1957, people have sent telescopes, robots and astronauts beyond our planet. In this text, I am going to discuss three reasons why space exploration is important.",
+"First, space science helps us to understand our own world. Satellites watch the weather, so storms can be predicted and lives can be saved. Second, space research creates useful inventions, such as better water filters and the tiny cameras in our phones. Last, exploring space inspires young people to study science; for example, the UAE\u2019s Hope Probe reached Mars in 2021 and made many students proud.",
+"In conclusion, space exploration is not only about rockets and stars. To sum up, it protects us, improves our daily lives and inspires the next generation of scientists. Who knows what we will discover next?"]},
+'c5|l3940':{lab:['Title, slogan + opinion','Three benefits','Meeting details + welcome'],p:[
+"Green Hands Club \u2014 \u201cSmall hands, big changes!\u201d I believe our school really needs a club that looks after the environment, so we are starting the Green Hands Club for students in Grades 7 and 8.",
+"There are three very good reasons to join. First, you will make the school quite beautiful by planting trees and flowers in the garden. Second, you will learn incredibly useful skills, such as recycling, saving water and growing your own vegetables. Finally, you will meet new friends who care about the planet, and working together is really fun.",
+"We meet every Tuesday after school in the science lab, from 2:30 to 3:30 pm. Everyone is welcome, and no experience is needed. Come and join us \u2014 together, our small hands can make a big change!"]},
+'c3|l78':{lab:['Introduction','Body 1 · Rules & responsibilities','Body 2 · Being considerate','Body 3 · Challenge, solution & benefit','Conclusion'],p:[
+"Moving into shared accommodation for the first time is exciting, but living successfully with others depends on good relationships. A few simple habits can make shared living much easier.",
+"First, roommates must agree on clear rules and share the responsibilities. Everyone has to help with the cleaning and must respect quiet hours at night, so that all students can sleep and study.",
+"In addition, you should always be considerate. You ought to respect other people\u2019s privacy and space, and you should ask before you borrow anything.",
+"However, problems such as noise or mess can still happen. If a roommate plays loud music late at night, you should talk to him calmly instead of getting angry. One real benefit of shared living is that you learn to solve problems and often make friends for life.",
+"In conclusion, shared living works best when everyone follows the rules, respects others and talks openly."]}
+};
+var HLC=['hl-topic','hl-r1','hl-r2','hl-ex','hl-close'];
+function essayModelHTML(E){ var n=E.p.length, cls=E.p.map(function(x,i){ return i===0?HLC[0]:i===n-1?HLC[4]:HLC[Math.min(3,i)]; });
+  var wc=E.p.join(' ').trim().split(/\s+/).length;
+  return '<div class="hlk">'+E.lab.map(function(l,i){ return '<span class="'+cls[i]+'">'+H(l)+'</span>'; }).join('')+'</div>'
+   +'<div class="model-ans wcp-essay">'+E.p.map(function(t,i){ return '<p><span class="'+cls[i]+'">'+H(t)+'</span></p>'; }).join('')+'</div>'
+   +'<div style="font-size:.78rem;color:#667;margin-top:4px">Model essay: '+n+' paragraphs \u00b7 '+wc+' words</div>'; }
+/* essay minimum words: 200 for modern / high-interest topics, 120 for regular topics */
+var MIN200={'c1|l78':1,'c1|l1516':1,'c1|l2324':1,'c1|l3132':1,'c2|l78':1,'c2|l2324':1,'c2|l3132':1,'c2|l3940':1,'c3|l1516':1,'c4|l1516':1,'c4|l2324':1,'c4|l3132':1,'c4|l3940':1};
+var PARA_RX=/\b(write\s+)?(one|an?|your)\s+(organi[sz]ed\s+|short\s+|informative\s+|clear\s+)?paragraph\b/gi;
+var WORDS_RX=/\(?\s*(write\s+)?(about\s+|around\s+)?\d{2,3}\s*(\u2013|-|to)?\s*(\d{2,3})?\s*words\s*\)?/gi;
+function essayText(t,n){ return String(t||'').replace(PARA_RX,function(m,w){ return (w?'write ':'')+'a 3\u20135 paragraph essay'; }).replace(WORDS_RX,' (at least '+n+' words)').replace(/\(\s*\(/g,'(').replace(/\)\s*\)/g,')').replace(/^(\s*)([a-z])/,function(m,a,b){return a+b.toUpperCase();}); }
 
 function H(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function lines(h){ var d=document.createElement('div'); d.innerHTML=String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|li|div|tr)>/gi,'\n');
@@ -12766,6 +12821,8 @@ function isPrompt(b){ if(!b||(b.t!=='p'&&b.t!=='note')) return false; var raw=St
   return /^\s*(writing (prompt|task)|opinion text)\b/i.test(t) || (/^\s*[^A-Za-z]{0,4}\u270d/.test(raw.replace(/<[^>]+>/g,'').slice(0,6)) && /words|paragraph|essay|text/i.test(t)); }
 function isModel(b){ return b&&(b.t==='writemodel'||b.t==='oreo'); }
 function isRubric(b){ return b&&b.t==='note'&&/rubric/i.test(plain(b.html).slice(0,60)); }
+function essayBanner(D){ return D.min?'<div class="wcp-ess">\ud83d\udccf <b>Essay:</b> 3\u20135 paragraphs \u2014 introduction \u2192 body paragraphs \u2192 conclusion. <b>Minimum '+D.min+' words.</b></div>':''; }
+function isEmptyMark(b){ return b&&b.__empty; }
 function isPoints(b){ return b&&b.t==='note'&&/^\s*1\./.test(plain(b.html)); }
 function isPlan(b){ return b&&b.t==='note'&&/^\s*(plan your writing|essay plan|planning frame)/i.test(plain(b.html)); }
 function isWriteBox(b){ return b&&b.t==='reflect'&&(b.items||[]).some(function(x){return /^\s*(write|free write)/i.test(String(x));}); }
@@ -12820,8 +12877,21 @@ function inject(){
           D.words=wordsOf(allT)||(model&&model.t==='oreo'?'6–8 sentences':'150 words');
           D.rubric=criteria(rub?rubricRows(rub):[],D.words,D.grammar);
           var key=c+'|'+id+'|'+(n++); DATA[key]=D;
-          arr.splice(j,0,{t:'note',__wcp:1,html:'<div class="wcp-cta"><button class="btn pri wcp-open" onclick="openWCP(\''+key+'\')">\ud83d\udcc4 Writing Checkpoint</button>'
-            +'<span>First draft \u2192 peer review \u2192 teacher marking \u2192 second draft + checklist. Print or save as PDF to hand in.</span></div>'});
+          var isPara=!!(model&&model.t==='oreo'); D.kind=isPara?'Writing Paragraph':'Writing Essay'; D.btn=isPara?'Write Opinion Paragraph':'Writing Essay';
+          if(!isPara){ D.min=MIN200[c+'|'+id]?200:120; D.words='a 3\u20135 paragraph essay, at least '+D.min+' words'; D.head=essayText(D.head,D.min); D.extra=essayText(D.extra,D.min);
+            D.rubric[0][2]='Write a 3\u20135 paragraph essay (introduction, body paragraphs, conclusion) of at least '+D.min+' words that covers every point of the task. '+D.rubric[0][2].replace(WORDS_RX,'');
+            if(prompt&&!prompt.__ess){ prompt.html=essayText(prompt.html,D.min); prompt.__ess=1; }
+            if(model&&!model.__ess){ model.task=essayText(model.task,D.min); model.__ess=1; } }
+          var EMk=MODELS[c+'|'+id];
+          if(EMk&&!isPara){ for(var sy=j;sy<Math.min(arr.length,j+5);sy++) if(arr[sy]&&arr[sy].t==='note'&&!arr[sy].__ess&&/sample answer/i.test(plain(arr[sy].html).slice(0,60))){
+              arr[sy].html='<details style="border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#fafbff"><summary style="cursor:pointer;font-weight:800;color:var(--red)">\u25bc Show the model answer (and compare with yours)</summary><div style="margin-top:8px">'+essayModelHTML(EMk)+'</div></details>'; arr[sy].__ess=1; } }
+          D.modelText=(EMk&&!isPara?EMk.p.join(' ')+' ':'')+(model&&model.model?Object.keys(model.model).map(function(k){return model.model[k];}).join(' '):'');
+          for(var sx=j;sx<Math.min(arr.length,j+4);sx++) if(arr[sx]&&arr[sx].t==='note'&&/sample answer|model answer/i.test(plain(arr[sx].html).slice(0,60))) D.modelText+=' '+plain(arr[sx].html);
+          if(model){ model.__wcpKey=key; model.__kind=D.kind; arr.splice(j,0,{t:'note',__wcp:1,__empty:1,html:''}); i=j; continue; }
+          /* prompt-only task: drop the gap-fill plan / answer boxes — students write in the online sheet */
+          for(var q=j-1;q>i;q--) if(isPlan(arr[q])||isWriteBox(arr[q])){ arr.splice(q,1); j--; }
+          arr.splice(j,0,{t:'note',__wcp:1,html:essayBanner(D)+'<div class="wcp-cta"><button class="btn pri wcp-open" onclick="openWCP(\''+key+'\')">\ud83d\udcdd '+D.btn+'</button>'
+            +'<span>Write online: first draft \u2192 AI + teacher feedback \u2192 final draft. Saved to the weekly report.</span></div>'});
           i=j;
         }
       })(a2);
@@ -12831,11 +12901,16 @@ function inject(){
 
 /* 2 · styles (screen + print) */
 var css=''
++'.wcp-essay p{margin:0 0 10px;line-height:1.9}.wcp-essay p:last-child{margin:0}'
++'.wcp-now{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:13.5px}.wcp-now span:last-child{display:block;font-size:12px;color:#047857}@media print{.wcp-now{display:none!important}}'
++'.wcp-ess{background:#fff7ed;border:1px solid #fdba74;border-left:6px solid #ea580c;border-radius:8px;padding:7px 11px;margin:8px 0;font-size:.9rem;color:#7c2d12}'
++'.wcp-tpts{margin:6px 0 4px;padding-left:22px}.wcp-tpts li{margin:3px 0;font-weight:600}'
 +'.wcp-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0}.wcp-cta span{font-size:.82rem;color:#556}'
 +'#wcpOv{position:fixed;inset:0;z-index:99995;background:rgba(15,23,42,.6);display:none;overflow:auto;padding:18px 10px}#wcpOv.open{display:block}'
 +'#wcpBar{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 10px;max-width:820px}'
 +'#wcpBar button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.9rem;background:#fff;color:#1f2a44;box-shadow:0 2px 8px rgba(0,0,0,.2)}'
 +'#wcpBar button.pri{background:#1f2a44;color:#fff}'
++'.wcp-ai{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.wcp-aibtn{border:0;border-radius:9px;padding:8px 14px;background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;font-weight:700;cursor:pointer;font-size:13px}.wcp-aibtn:disabled{opacity:.6;cursor:wait}'+'.wcp-aihint{font-size:11.5px;color:#667}.wcp-aiout{flex-basis:100%;font-size:12.5px}.wcp-aiok{color:#047857;font-weight:700}.wcp-aierr{color:#b91c1c;font-weight:700}.wcp-aiwait{color:#6d28d9}'+'@media print{.wcp-ai{display:none!important}}'
 +'.wcp-sheet{background:#fff;color:#111;max-width:800px;margin:0 auto 16px;padding:34px 40px;border-radius:6px;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.35;box-shadow:0 4px 18px rgba(0,0,0,.25)}'
 +'.wcp-sheet h1{font-size:18px;margin:0 0 8px}.wcp-sheet h2{font-size:14.5px;margin:12px 0 6px}'
 +'.wcp-line{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}.wcp-line label{display:flex;gap:6px;align-items:center}'
@@ -12866,7 +12941,7 @@ function marks(pre){ return '<table class="wcp-t wcp-marks"><tr>'+COLS.map(funct
 function sheet(D){
   var pts=D.points&&D.points.length?'<ol class="wcp-pts">'+D.points.map(function(p){return '<li>'+H(p.replace(/^\d\.\s*/,''))+'</li>';}).join('')+'</ol>':'';
   return '<div class="wcp-sheet" id="wcpSheet">'
-   +'<h1>EFL Writing Checkpoint \u2014 Week '+H(D.week)+': '+H(D.title)+'</h1>'
+   +'<h1>'+H(D.kind||'Writing Essay')+' \u2014 Week '+H(D.week)+': '+H(D.title)+'</h1>'
    +'<div class="wcp-line"><label>Student\u2019s name \u2013 pseudonym (P1, P2, P3\u2026): <input data-f="name" size="16"></label><label>Class: <input data-f="cls" size="8" placeholder="'+H(D.cls)+'"></label><label>Date: <input data-f="date" size="10"></label></div>'
    +'<h2>First Attempt Turn-in</h2>'
    +'<table class="wcp-t">'
@@ -12874,7 +12949,7 @@ function sheet(D){
    +(function(){ var scen=D.scen, extra=D.extra||'', m=extra.match(/Scenario:\s*([\s\S]*)/); if(!scen&&m){ scen=m[1]; extra=extra.slice(0,m.index).trim(); }
       return '<tr><td colspan="2">'+(D.head?'<b>'+H(D.head)+'</b><br>':'')+(scen?'<b>Scenario:</b> '+H(scen):'')+pts+(extra?'<i>'+H(extra)+'</i>':'')+'</td></tr>'; })()
    +'<tr><td class="hd" colspan="2">Student 1<sup>st</sup> response <span class="wcp-wc" data-wc="r1"></span></td></tr>'
-   +'<tr><td colspan="2">'+field('r1','big','Aim for '+D.words+'.')+'</td></tr>'
+   +'<tr><td colspan="2">'+field('r1','big','Aim for '+D.words+'.')+aiBox(1)+'</td></tr>'
    +'<tr><td class="hd" colspan="2">Writing rubric and standards</td></tr>'
    +'<tr><td colspan="2" class="wcp-rub">'+D.rubric.map(function(r){return '<p><b>'+H(r[0])+' \u2013 '+H(r[1])+' (/2):</b> '+H(r[2])+'</p>';}).join('')
    +'<p><b>Total: /10</b> <i>Level guide per criterion: 2 = fully met \u00b7 1 = partly met \u00b7 0 = not met.</i></p></td></tr>'
@@ -12889,15 +12964,88 @@ function sheet(D){
    +'</table>'
    +'<div class="wcp-page2"><h2>Sec/Final Attempt Turn-in</h2><table class="wcp-t">'
    +'<tr><td class="hd" colspan="2">Student 2<sup>nd</sup> response <span class="wcp-wc" data-wc="r2"></span></td></tr>'
-   +'<tr><td colspan="2">'+field('r2','big','Rewrite your response using the teacher\u2019s feedback.')+'</td></tr>'
+   +'<tr><td colspan="2">'+field('r2','big','Rewrite your response using the teacher\u2019s feedback.')+aiBox(2)+'</td></tr>'
    +'<tr><td class="hd" colspan="2">Student checklist (tick which applies)</td></tr>'
    +'<tr><td colspan="2" class="wcp-ck">Tick what applies to your writing response, showing your commitment to Teachers\u2019 feedback:'
    +CK.map(function(t,i){return '<label><input type="checkbox" data-f="ck'+i+'"> '+String.fromCharCode(97+i)+'. '+H(t)+'</label>';}).join('')+'</td></tr>'
    +'<tr><td class="hd" colspan="2">Writing rubric</td></tr><tr><td colspan="2" style="padding:0">'+marks('m2')+'</td></tr>'
    +'<tr><td class="hd" colspan="2">Teacher comment</td></tr><tr><td colspan="2">'+field('c2','mid','')+'</td></tr>'
    +'</table></div>'
+   +'<input type="hidden" data-f="ai1"><input type="hidden" data-f="ai2"><input type="hidden" data-f="pst1"><input type="hidden" data-f="pst2"><input type="hidden" data-f="flag1"><input type="hidden" data-f="flag2">'
    +'<p style="font-size:11px;color:#777;margin-top:10px">\u00a9 Emad Ali Mohamed, Dr. \u00b7 iCAN Academy \u00b7 My Classes</p></div>';
 }
+
+/* AI corrective feedback — same Gemini proxy as the online End-of-Term writing (Google Apps Script; no API key in this page) */
+var AI_URL='https://script.google.com/macros/s/AKfycbxXn62EDOnSaVWfo2_7xrf6nQBSCUIuDZvvVQCPwGkmQEvZ4MrpwV-J51hMjphblg8QlQ/exec';
+function aiBox(n){ return '<div class="wcp-ai"><button type="button" class="wcp-aibtn" onclick="wcpAI('+n+')">\u2728 Submit '+(n===1?'first draft':'final draft')+' for AI feedback</button>'
+  +'<span class="wcp-aihint">Fills in '+(n===1?'the marks, weaknesses, strengths and overall feedback':'the re-mark and the teacher comment')+' from the rubric. The teacher checks and edits before printing.</span><div class="wcp-aiout" data-ai="'+n+'"></div></div>'; }
+function fv(f){ var e=document.querySelector('#wcpSheet [data-f="'+f+'"]'); return e?e.value:''; }
+function setv(f,v){ var e=document.querySelector('#wcpSheet [data-f="'+f+'"]'); if(e) e.value=v; }
+function half(lv){ lv=Math.max(0,Math.min(5,+lv||0)); return Math.round(lv/5*4)/2; }
+function grams(t){ var w=String(t||'').toLowerCase().match(/[a-z']+/g)||[], o={}; for(var i=0;i+4<w.length;i++) o[w.slice(i,i+5).join(' ')]=1; return o; }
+function integrity(D,n,essay){ /* returns list of reasons for a zero */
+  var R=[], wc=words(essay);
+  if(!essay.trim()) return ['Blank: nothing was written.'];
+  if(wc<20) R.push('Almost blank: only '+wc+' words were written.');
+  var pst=+fv('pst'+n)||0; if(pst>=60&&pst>=essay.length*0.3) R.push('Copy and paste: about '+Math.round(Math.min(1,pst/essay.length)*100)+'% of the text was pasted in, not typed.');
+  var g=grams(essay), keys=Object.keys(g), src=grams([D.modelText,D.head,D.scen,(D.points||[]).join(' '),D.extra].join(' ')), hit=keys.filter(function(k){return src[k];}).length;
+  if(keys.length>=8&&hit/keys.length>=0.3) R.push('Copied: '+Math.round(hit/keys.length*100)+'% of the writing repeats the model answer or the task word for word.');
+  if(n===2){ var g1=grams(fv('r1')); var same=keys.filter(function(k){return g1[k];}).length; /* unchanged final draft is not a zero, but is reported */ }
+  if(typeof eoxMeaning==='function'&&wc>=20){ try{ var M=eoxMeaning(essay,{task:[D.head,D.scen].join(' '),points:D.points||[]}); if(M&&M.zero) R.push('Nonsense / not meaningful: '+M.why); }catch(e){} }
+  return R;
+}
+function zeroMark(n,R){
+  COLS.forEach(function(c){ setv((n===1?'m1':'m2')+c,0); });
+  var why=R.join(' ');
+  if(n===1){ setv('w1','Mark 0 \u2014 '+R[0]); setv('w2',R[1]||'Write your own answer in your own words, typed directly into the box.'); setv('s1','\u2014'); setv('s2','\u2014');
+    setv('fb','This submission receives 0 in every criterion. Reason'+(R.length>1?'s':'')+': '+why+' Rewrite the task yourself, in your own words, for the final draft.'); }
+  else setv('c2','Final draft: 0 in every criterion. Reason'+(R.length>1?'s':'')+': '+why);
+  setv('flag'+n,why);
+}
+window.wcpAI=function(n){
+  var D=DATA[CUR_KEY]; if(!D) return;
+  var essay=fv('r'+n).trim(), out=document.querySelector('#wcpSheet [data-ai="'+n+'"]'), btn=out.parentNode.querySelector('.wcp-aibtn');
+  if(!fv('name').trim()){ out.innerHTML='<span class="wcp-aierr">Type the student\u2019s name at the top of the sheet first, so the work is saved to the weekly report.</span>'; var ne=document.querySelector('#wcpSheet [data-f="name"]'); ne.focus(); ne.scrollIntoView({block:'center'}); ne.style.outline='2px solid #dc2626'; return; }
+  var R=integrity(D,n,essay);
+  if(R.length){ zeroMark(n,R); out.innerHTML='<span class="wcp-aierr">\u26d4 Marked 0: '+H(R.join(' '))+'</span>'; refresh(); save(); wcpToReport(true); return; }
+  setv('flag'+n,'');
+  var tf=n===1?['m1TC','m1Str','m1Voc','m1Gr','m1S&P','w1','w2','s1','s2','fb']:['m2TC','m2Str','m2Voc','m2Gr','m2S&P','c2'];
+  if(tf.some(function(f){ return String(fv(f)).trim(); })&&!confirm('Some marks or comments are already filled in. Replace them with the AI feedback?')) return;
+  btn.disabled=true; btn.textContent='\u23f3 Reading the '+(n===1?'first':'final')+' draft\u2026';
+  out.innerHTML='<span class="wcp-aiwait">Sending for AI feedback \u2014 this usually takes 10\u201330 seconds\u2026</span>';
+  var rub=D.rubric.slice(0,5).map(function(r){ return r[1]+' ('+r[0]+'): '+r[2]+' | Levels 0\u20135 (5 = fully met)'; }).join('\n')
+    +'\nSTRICT RULES: mark ONLY against these standards. Give level 0 in EVERY criterion if the text is blank, nonsense, off-topic, copied from the task or a model, or clearly not the student\u2019s own writing, and say why in overall.'
+    +(D.min?'\nThe task is a 3\u20135 paragraph essay of at least '+D.min+' words; this essay has '+words(essay)+' words. Below the minimum or fewer than 3 paragraphs lowers Task completion and Structure.':'')
+    +(n===2&&fv('fb')?'\nThis is the FINAL draft. Feedback given on the first draft: '+fv('fb').slice(0,600)+' \u2014 comment on whether the student acted on it.':'');
+  var task=[D.head,D.scen?'Scenario: '+D.scen:'',D.extra].filter(Boolean).join(' ');
+  var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){ if(ctl) ctl.abort(); },90000);
+  function done(){ btn.disabled=false; btn.textContent='\u2728 Ask AI again'; }
+  fetch(AI_URL,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({task:task,points:(D.points||[]).map(function(p){return p.replace(/^\d\.\s*/,'');}),words:D.words,rubric:rub,essay:essay})})
+  .then(function(r){ clearTimeout(to); return r.text().then(function(tx){ try{ return JSON.parse(tx); }catch(e){ var er=new Error('bad'); er.status=r.status||-1; throw er; } }); })
+  .then(function(j){ if(j.error){ var er=new Error(j.error); er.server=true; throw er; }
+    var J=j.feedback||{}, C=(J.criteria||[]).slice(0,5), corr=(J.corrections||[]).slice(0,6);
+    C.forEach(function(c,i){ setv((n===1?'m1':'m2')+COLS[i],half(c.level)); });
+    var byLow=C.map(function(c,i){return {c:c,i:i};}).sort(function(a,b){ return (+a.c.level||0)-(+b.c.level||0); });
+    var cl=corr.length?'Corrections: '+corr.map(function(c){ return '\u201c'+c.wrong+'\u201d \u2192 \u201c'+c.right+'\u201d'; }).join('; ')+'.':'';
+    if(n===1){
+      setv('w1',byLow[0]?byLow[0].c.name+': '+byLow[0].c.improve:''); setv('w2',byLow[1]?byLow[1].c.name+': '+byLow[1].c.improve:'');
+      var hi=byLow.slice().reverse(); setv('s1',hi[0]?hi[0].c.name+': '+hi[0].c.strength:''); setv('s2',hi[1]?hi[1].c.name+': '+hi[1].c.strength:'');
+      setv('fb',[J.overall||'',cl].filter(Boolean).join('\n'));
+    } else {
+      var s1=0; COLS.forEach(function(c){ var v=parseFloat(fv('m1'+c)); if(!isNaN(v)) s1+=v; }); var s2=C.reduce(function(a,c){ return a+half(c.level); },0);
+      setv('c2',[J.overall||'', fv('m1TC')!==''?'First draft '+s1+'/10 \u2192 final draft '+s2+'/10.':'', 'Still to improve: '+byLow.slice(0,2).map(function(o){return o.c.name+' \u2013 '+o.c.improve;}).join(' '), cl].filter(Boolean).join('\n'));
+    }
+    out.innerHTML='<span class="wcp-aiok">\u2713 AI feedback added '+new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' \u2014 check and edit it before printing.</span>';
+    var tag=document.querySelector('#wcpSheet [data-f="ai'+n+'"]'); if(tag) tag.value=new Date().toISOString();
+    refresh(); save(); if(fv('name').trim()) wcpToReport(true); done(); })
+  .catch(function(e){ clearTimeout(to); var msg;
+    if(e&&e.name==='AbortError') msg='The AI did not answer within 90 seconds. Please try again.';
+    else if(e&&e.server) msg=H(e.message);
+    else if(e&&e.status) msg='The feedback server sent an unexpected reply. Please try again later.';
+    else msg='This device or network could not reach the feedback server. School networks sometimes block outside connections \u2014 try another network.';
+    out.innerHTML='<span class="wcp-aierr">\u26a0 '+msg+'</span>'; done(); });
+};
 
 /* 4 · open, save (this device), totals, word counts, print */
 function sk(k){ return 'ican_wcp_'+k; }
@@ -12908,26 +13056,83 @@ function words(t){ return String(t||'').trim().split(/\s+/).filter(Boolean).leng
 function refresh(){
   ['m1','m2'].forEach(function(p){ var s=0,n=0; COLS.forEach(function(c){ var e=document.querySelector('#wcpSheet [data-f="'+p+c+'"]'); var v=parseFloat(e&&e.value); if(!isNaN(v)){ v=Math.max(0,Math.min(2,v)); s+=v; n++; } });
     var t=document.querySelector('#wcpSheet [data-tot="'+p+'"]'); if(t) t.textContent=n?(Math.round(s*10)/10)+' / 10':'\u2013'; });
-  ['r1','r2'].forEach(function(f){ var e=document.querySelector('#wcpSheet [data-f="'+f+'"]'), w=document.querySelector('#wcpSheet [data-wc="'+f+'"]'); if(e&&w) w.textContent=words(e.value)+' words'; });
+  ['r1','r2'].forEach(function(f){ var e=document.querySelector('#wcpSheet [data-f="'+f+'"]'), w=document.querySelector('#wcpSheet [data-wc="'+f+'"]'); if(e&&w){ var D=DATA[CUR_KEY]||{}, n=words(e.value); w.textContent=n+' words'+(D.min?' / minimum '+D.min:''); w.style.color=D.min&&n<D.min?'#dc2626':''; } });
   document.querySelectorAll('#wcpSheet textarea').forEach(function(t){ t.style.height='auto'; t.style.height=Math.max(t.scrollHeight,t.classList.contains('big')?230:t.classList.contains('mid')?70:26)+'px'; });
 }
 window.openWCP=function(key){
   var D=DATA[key]; if(!D) return; CUR_KEY=key;
   var ov=document.getElementById('wcpOv');
   if(!ov){ ov=document.createElement('div'); ov.id='wcpOv'; document.body.appendChild(ov);
-    ov.addEventListener('input',function(){ refresh(); save(); }); ov.addEventListener('change',function(){ refresh(); save(); }); }
+    ov.addEventListener('input',function(ev){ var f=ev.target&&ev.target.getAttribute&&ev.target.getAttribute('data-f');
+      if((f==='r1'||f==='r2')&&ev.inputType&&/^insertFrom(Paste|Drop)|insertReplacementText/.test(ev.inputType)){ var h=document.querySelector('#wcpSheet [data-f="pst'+f.slice(1)+'"]'); var add=Math.max(0,ev.target.value.length-(ev.target.__len||0)); if(h) h.value=(+h.value||0)+add; }
+      if(ev.target) ev.target.__len=(ev.target.value||'').length;
+      refresh(); save(); clearTimeout(ov.__t); ov.__t=setTimeout(function(){ if(fv('name').trim()) wcpToReport(true); },2500); });
+    ov.addEventListener('focusin',function(ev){ if(ev.target) ev.target.__len=(ev.target.value||'').length; }); ov.addEventListener('change',function(){ refresh(); save(); }); }
   ov.innerHTML='<div id="wcpBar"><button class="pri" onclick="wcpPrint()">\ud83d\udda8 Print / Save as PDF</button>'
-    +'<button onclick="wcpClear()">\u21ba Clear this sheet</button><button onclick="closeWCP()">\u2715 Close</button></div>'+sheet(D);
+    +'<button class="pri" style="background:#047857" onclick="wcpToReport()">\ud83d\udcbe Save to weekly report</button><button onclick="wcpNext()">\u2795 Next student</button>'
+    +'<button onclick="wcpClear()">\u21ba Clear this sheet</button><button onclick="closeWCP()">\u2715 Close</button><span id="wcpMsg" style="flex-basis:100%;text-align:center;font-weight:700;color:#fff;text-shadow:0 1px 2px #000"></span></div>'+sheet(D);
   var o=load(key); document.querySelectorAll('#wcpSheet [data-f]').forEach(function(e){ var v=o[e.getAttribute('data-f')]; if(v==null) return; if(e.type==='checkbox') e.checked=!!v; else e.value=v; });
+  var P=window.lgPick?lgPick():{};
+  /* a different student is chosen: keep the previous student's work in the report, then give this student a fresh sheet */
+  if(P.name&&fv('name')&&fv('name')!==P.name){ wcpToReport(true); try{ localStorage.removeItem(sk(key)); }catch(e){} document.querySelectorAll('#wcpSheet [data-f]').forEach(function(e){ if(e.type==='checkbox') e.checked=false; else e.value=''; }); }
+  if(P.name&&!fv('name')){ setv('name',P.name); if(!fv('cls')) setv('cls',P.sec||''); if(!fv('date')) setv('date',new Date().toLocaleDateString('en-GB')); save(); }
+  var tg=document.querySelector('#wcpSheet [data-f="name"]'); if(tg&&P.tier&&fv('name')===P.name) tg.insertAdjacentHTML('afterend',' <span class="lgp-tier lgp-'+P.tier.replace(/\s/g,'')+'">'+H(P.tier)+'</span>');
+  var sh=document.getElementById('wcpSheet'); if(sh) sh.insertAdjacentHTML('afterbegin',P.name&&fv('name')===P.name
+    ?'<div class="wcp-now">\u270d\ufe0f At the board: <b>'+H(P.name)+'</b> <span class="lgp-tier lgp-'+(P.tier||'x').replace(/\s/g,'')+'">'+H(P.tier||'')+'</span> \u00b7 '+H(P.sec||'')+' <span>\u2014 writes, gets AI feedback, then your marks and comments. Everything is saved to the weekly report.</span></div>'
+    :'<div class="wcp-now" style="background:#fff7ed;color:#9a3412">\u261d No student chosen: pick one at the top of the lesson step, or type the name below.</div>');
   ov.classList.add('open'); ov.scrollTop=0; refresh();
 };
-window.closeWCP=function(){ save(); var o=document.getElementById('wcpOv'); if(o) o.classList.remove('open'); };
+function tot(p){ var s=0,n=0; COLS.forEach(function(c){ var v=parseFloat(fv(p+c)); if(!isNaN(v)){ s+=Math.max(0,Math.min(2,v)); n++; } }); return n?Math.round(s*10)/10:null; }
+window.wcpToReport=function(quiet){
+  var D=DATA[CUR_KEY]; if(!D||!window.lgGet) return false; var msg=document.getElementById('wcpMsg');
+  var name=fv('name').trim(), r1=fv('r1').trim(), r2=fv('r2').trim();
+  if(!name){ if(!quiet){ msg.textContent='Type the student\u2019s name at the top of the sheet first.'; var e=document.querySelector('#wcpSheet [data-f="name"]'); e.focus(); e.style.outline='2px solid #dc2626'; } return false; }
+  if(!r1&&!r2){ if(!quiet) msg.textContent='Nothing written yet.'; return false; }
+  var p=CUR_KEY.split('|'), c=p[0], id=p[1], n=null; (COURSES[c].weeks||[]).forEach(function(w,i){ if((w.lessons||[]).indexOf(id)>=0) n=w.n||i+1; }); if(n==null) return false;
+  var cs=fv('cls')||'';
+  /* one sample per writing task (per class section) */
+  var a=lgGet(c,n).filter(function(x){ return !(x.wcp&&x.wcp.key===CUR_KEY&&(x.sec||'')===cs); });
+  a.push({id:id,sk:'a2',i:'wcp',sec:cs,g:'Individual',s:name,tier:window.lgTier?lgTier(c,name):'',p:D.kind+': '+(D.head||'').slice(0,120),
+    t:(r2?'FINAL DRAFT: '+r2:'FIRST DRAFT: '+r1),at:new Date().toISOString(),
+    wcp:{key:CUR_KEY,kind:D.kind,m1:tot('m1'),m2:tot('m2'),w1:words(r1),w2:words(r2),fb:fv('fb'),c2:fv('c2'),flag:[fv('flag1'),fv('flag2')].filter(Boolean).join(' '),ai:!!(fv('ai1')||fv('ai2'))},
+    t:'FIRST DRAFT: '+r1+(r2?'\n\nFINAL DRAFT: '+r2:'')});
+  lgPut(c,n,a); save();
+  msg.textContent='\u2713 '+name+' \u00b7 '+D.kind+' saved to the Week '+n+' report ('+new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+')';
+  return true;
+};
+window.wcpNext=function(){ if(fv('name').trim()) wcpToReport(true); try{ localStorage.removeItem(sk(CUR_KEY)); }catch(e){} openWCP(CUR_KEY); var m=document.getElementById('wcpMsg'); if(m) m.textContent='Blank sheet ready for the next student.'; };
+window.closeWCP=function(){ if(fv('name').trim()&&(fv('r1').trim()||fv('r2').trim())) wcpToReport(true); save(); var o=document.getElementById('wcpOv'); if(o) o.classList.remove('open'); };
 window.wcpClear=function(){ if(!CUR_KEY) return; try{ localStorage.removeItem(sk(CUR_KEY)); }catch(e){} openWCP(CUR_KEY); };
 window.addEventListener('beforeprint',function(){ var o=document.getElementById('wcpOv'); if(o&&o.classList.contains('open')){ document.body.classList.add('wcp-printing'); refresh(); } });
 window.addEventListener('afterprint',function(){ document.body.classList.remove('wcp-printing'); });
 window.wcpPrint=function(){ document.body.classList.add('wcp-printing'); refresh(); setTimeout(function(){ window.print(); },50); };
 
+/* Activity 2 writing tasks: prompt + three points → online sheet → model answer */
+function taskHTML(b){
+  var key=b.__wcpKey, D=DATA[key]||{}, para=b.t==='oreo', m=b.model||{};
+  var pts=(b.plan||[]).map(function(q){ return plain(q).replace(/^Q\d:\s*/,''); });
+  var EM=!para&&MODELS[key.split('|').slice(0,2).join('|')];
+  var model=EM?essayModelHTML(EM):para
+    ?'<div class="hlk"><span class="hl-topic">O \u00b7 Opinion</span><span class="hl-r1">R1 \u00b7 Reason 1</span><span class="hl-r2">R2 \u00b7 Reason 2</span><span class="hl-ex">E \u00b7 Example(s)</span><span class="hl-close">O \u00b7 Open question / call to action</span></div><div class="model-ans">'
+      +['o1','r1','r2','ex','o2'].map(function(k,i){ return m[k]?'<span class="'+['hl-topic','hl-r1','hl-r2','hl-ex','hl-close'][i]+'">'+H(m[k])+'</span> ':''; }).join('')+'</div>'
+    :'<div class="hlk"><span class="hl-topic">Topic sentence</span><span class="hl-r1">Reason / example 1</span><span class="hl-r2">Reason / example 2</span><span class="hl-close">Closing sentence</span></div><div class="model-ans">'
+      +['topic','r1','r2','close'].map(function(k,i){ return m[k]?'<span class="'+['hl-topic','hl-r1','hl-r2','hl-close'][i]+'">'+H(m[k])+'</span> ':''; }).join('')+'</div>';
+  return '<div class="a2write'+(para?' oreo-box':'')+'">'
+    +'<div class="oreo-head"><span class="oreo-badge">'+(para?'\u270d\ufe0f Task 2':'\ud83d\udcdd Task 1')+'</span><b>'+(para?'Writing Paragraph \u2014 your opinion':'Writing Essay')+'</b></div>'
+    +(b.task?'<p class="oreo-task"><b>Your task.</b> '+H(b.task)+'</p>':'')
+    +(pts.length?'<ol class="wcp-tpts">'+pts.map(function(x){ return '<li>'+H(x)+'</li>'; }).join('')+'</ol>':'')
+    +(para?'<div class="oreo-key"><span class="ok ok-o">O</span> Opinion &nbsp; <span class="ok ok-r">R</span> Reasons (R1, R2) &nbsp; <span class="ok ok-e">E</span> Example(s) &nbsp; <span class="ok ok-o2">O</span> Open question / call to action</div>':'')
+    +(para?'':essayBanner(D))
+    +(b.grammar?'<p style="margin:8px 0 2px;color:#0A5A62;font-weight:800">Grammar focus: <span style="font-weight:400;color:#233">'+H(b.grammar)+'</span></p>':'')
+    +'<div class="wcp-cta" style="margin:10px 0"><button class="btn pri wcp-open" onclick="openWCP(\''+key+'\')">\ud83d\udcdd '+H(D.btn||'Writing Essay')+'</button>'
+    +'<span>Write online ('+H(D.words||'')+'): first draft \u2192 AI + teacher feedback \u2192 final draft. Saved to the weekly report.</span></div>'
+    +'<details class="model-d" style="margin-top:6px"><summary>\u25be Show the model answer (and compare with yours)</summary>'+model+'</details></div>';
+}
+function hookBlock(){ var o=window.block; if(typeof o!=='function'||o.__wcp) return;
+  var w=function(b){ if(b&&b.__empty) return ''; if(b&&(b.t==='writemodel'||b.t==='oreo')&&b.__wcpKey) return taskHTML(b); return o.apply(this,arguments); }; w.__wcp=1; window.block=w; }
+
 inject();
+hookBlock(); if(document.readyState!=='complete') window.addEventListener('load',hookBlock);
 window.wcpData=DATA;
 window.wcpReinject=inject;
 })();
@@ -12937,21 +13142,32 @@ window.wcpReinject=inject;
    plus "Make groups & assign roles" — mixed-ability groups from the class roster, each student with a role. */
 (function(){
 var ROLES=[
- {ic:'\ud83c\udfa4',n:'Speaker / Presenter',d:'shares the group\u2019s answer with the class'},
- {ic:'\ud83d\udd0e',n:'Searcher',d:'finds evidence in the text, the video or online'},
- {ic:'\u270d\ufe0f',n:'Data entry / Scribe',d:'writes the group\u2019s notes, chart or answers'},
- {ic:'\u2696\ufe0f',n:'Moderator',d:'keeps the group on task and on time; manages turn-taking'},
- {ic:'\ud83e\udd1d',n:'Collaborator',d:'makes sure everyone contributes and builds on ideas'},
- {ic:'\u2705',n:'Checker',d:'checks accuracy, spelling and the task criteria'}
+ {sh:'square',col:'#2563EB',lab:'Speaker',n:'Speaker / Presenter',d:'shares the group\u2019s answer with the class'},
+ {sh:'triangle',col:'#DC2626',lab:'Searcher',n:'Searcher',d:'finds evidence in the text, the video or online'},
+ {sh:'diamond',col:'#7C3AED',lab:'Scribe',n:'Data entry / Scribe',d:'writes the group\u2019s notes, chart or answers'},
+ {sh:'circle',col:'#D97706',lab:'Moderator',n:'Moderator',d:'keeps the group on task and on time; manages turn-taking'},
+ {sh:'heart',col:'#DB2777',lab:'Collaborator',n:'Collaborator',d:'makes sure everyone contributes and builds on ideas'},
+ {sh:'star',col:'#059669',lab:'Checker',n:'Checker',d:'checks accuracy, spelling and the task criteria'}
 ];
+var PATH={square:'<rect x="8" y="8" width="84" height="84" rx="12"/>',circle:'<circle cx="50" cy="50" r="45"/>',
+ triangle:'<path d="M50 5 L96 92 Q97 95 93 95 L7 95 Q3 95 4 92 Z"/>',diamond:'<path d="M50 3 L97 50 L50 97 L3 50 Z"/>',
+ heart:'<path d="M50 94 C18 70 3 52 3 32 C3 15 16 5 29 5 C39 5 46 11 50 19 C54 11 61 5 71 5 C84 5 97 15 97 32 C97 52 82 70 50 94 Z"/>',
+ star:'<path d="M50 3 L62 36 L97 37 L69 58 L79 93 L50 72 L21 93 L31 58 L3 37 L38 36 Z"/>'};
+var TY={square:56,circle:56,triangle:72,diamond:56,heart:46,star:60};
+function shape(r,size,txt){ var fs=r.sh==='star'?12:r.lab.length>9?13:r.lab.length>7?15:17; if(size<60) fs=Math.round(fs*0.8);
+  return '<svg class="rl-shape" width="'+size+'" height="'+size+'" viewBox="0 0 100 100" aria-label="'+r.n+'"><g fill="'+r.col+'">'+PATH[r.sh]+'</g>'
+   +(txt===false?'':'<text x="50" y="'+TY[r.sh]+'" text-anchor="middle" fill="#fff" font-size="'+fs+'" font-family="\'Segoe Print\',\'Comic Sans MS\',\'Bradley Hand\',cursive" font-weight="700">'+r.lab+'</text>')+'</svg>'; }
+function roleBy(n){ for(var i=0;i<ROLES.length;i++) if(ROLES[i].n===n) return ROLES[i]; return null; }
 var GROUPRX=/\bpairs?\b|partner|\bgroups?\b|discuss|debate|team|role-?play|in threes|with a classmate/i;
 function H(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 var css=''
 +'.rl-card{border:1px solid #99d5cf;background:#f0fbf9;border-radius:12px;padding:9px 12px;margin:0 0 12px;font-size:.84rem;color:#134e4a}'
 +'.rl-card summary{cursor:pointer;font-weight:800;color:#0F766E;list-style:none}.rl-card summary::-webkit-details-marker{display:none}'
-+'.rl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:6px;margin:8px 0}'
-+'.rl-r{background:#fff;border:1px solid #cdeae6;border-radius:9px;padding:5px 8px}.rl-r b{display:block;color:#0f3d3a}.rl-r span{font-size:.76rem;color:#3f5f5c}'
++'.rl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:8px 0}'
++'.rl-r{background:#fff;border:1px solid #cdeae6;border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}.rl-r b{color:#0f3d3a;font-size:.8rem}.rl-r span{font-size:.74rem;color:#3f5f5c}'
++'.rl-card summary{display:flex;align-items:center;gap:8px}.rl-card summary:after{content:"\u25be  open";margin-left:auto;font-size:.75rem;color:#0F766E;font-weight:700}.rl-card[open] summary:after{content:"\u25b4  close"}'
++'.rl-mini{display:inline-flex;align-items:center;gap:4px}.rl-mini svg{flex:0 0 auto}'
 +'.rl-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}.rl-tools select{border:1px solid #9fcfc9;border-radius:7px;padding:3px 6px;font:inherit;font-size:.8rem}'
 +'.rl-btn{border:0;border-radius:8px;padding:6px 11px;background:#0F766E;color:#fff;font-weight:700;cursor:pointer;font-size:.8rem}.rl-btn.ghost{background:#fff;color:#0F766E;border:1px solid #0F766E}'
 +'.rl-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px;margin-top:8px}'
@@ -12976,7 +13192,7 @@ function makeGroups(g,size){
 function showGroups(box,cls,data){
   var out=box.querySelector('.rl-groups'); if(!out) return;
   if(!data){ out.innerHTML=''; return; }
-  out.innerHTML=data.groups.map(function(g,i){ return '<div class="rl-g"><h5>Group '+(i+1)+'</h5>'+g.map(function(m){ return '<div><span>'+H(m.n)+'</span><span>'+H(m.r)+'</span></div>'; }).join('')+'</div>'; }).join('')
+  out.innerHTML=data.groups.map(function(g,i){ return '<div class="rl-g"><h5>Group '+(i+1)+'</h5>'+g.map(function(m){ return '<div><span>'+H(m.n)+'</span><span class="rl-mini">'+(roleBy(m.r)?shape(roleBy(m.r),18,false):'')+H(roleBy(m.r)?roleBy(m.r).lab:m.r)+'</span></div>'; }).join('')+'</div>'; }).join('')
     +'<div class="rl-g" style="grid-column:1/-1;font-size:.74rem;color:#3f5f5c">'+H(data.grade)+' \u00b7 made '+H(data.when)+' \u00b7 saved for this week\u2019s report.</div>';
 }
 window.rlMake=function(btn){
@@ -12995,9 +13211,9 @@ window.rolesCard=function(L,sk,after){
   var txt=''; try{ txt=JSON.stringify((L.stages||{})[sk]||'').replace(/<[^>]+>/g,' '); }catch(e){}
   if(!(sk==='warm'||GROUPRX.test(txt))) return;
   var cls=(typeof CUR!=='undefined'&&CUR.cls)||'', gs=groupsFor(cls);
-  var d=document.createElement('details'); d.className='rl-card'; d.setAttribute('data-cls',cls); if(sk==='warm') d.open=true;
-  d.innerHTML='<summary>\ud83d\udc65 Group roles \u2014 every student has a job (student-centred)</summary>'
-    +'<div class="rl-grid">'+ROLES.map(function(r){ return '<div class="rl-r"><b>'+r.ic+' '+H(r.n)+'</b><span>'+H(r.d)+'</span></div>'; }).join('')+'</div>'
+  var d=document.createElement('details'); d.className='rl-card'; d.setAttribute('data-cls',cls);
+  d.innerHTML='<summary>\ud83d\udc65 Group roles \u2014 every student has a job <span class="rl-mini">'+ROLES.map(function(r){ return shape(r,20,false); }).join('')+'</span></summary>'
+    +'<div class="rl-grid">'+ROLES.map(function(r){ return '<div class="rl-r">'+shape(r,92)+'<b>'+H(r.n)+'</b><span>'+H(r.d)+'</span></div>'; }).join('')+'</div>'
     +(gs.length?'<div class="rl-tools"><select class="rl-class">'+gs.map(function(g,i){return '<option value="'+i+'">'+H(g.grade)+'</option>';}).join('')+'</select>'
       +'<select class="rl-size"><option value="3">groups of 3</option><option value="4">groups of 4</option><option value="5" selected>groups of 5</option><option value="6">groups of 6</option></select>'
       +'<button class="rl-btn" onclick="rlMake(this)">\ud83c\udfb2 Make groups &amp; assign roles</button><button class="rl-btn ghost" onclick="rlMake(this)">\u21bb Reshuffle</button><button class="rl-btn ghost" onclick="rlClear(this)">Clear</button></div>'
@@ -13112,7 +13328,13 @@ if(document.readyState==='complete') hook(); else window.addEventListener('load'
 (function(){
 var STEP={kwl:'KWL',warm:'Warm-up',obj:'Objectives',watch:'Watch',vocab:'Vocabulary',a1:'Activity 1',a2:'Activity 2',a3:'Activity 3',culture:'Culture Connection',enrich:'Enrichment',exit:'Exit Ticket'};
 function H(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-var css='.lg-bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 10px;font-size:.76rem;color:#334}'
+var css='#lgPick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 12px;font-size:.82rem}'
++'#lgPick select{border:1.5px solid #c7d2fe;background:#f8faff;color:#1e293b;border-radius:10px;padding:6px 10px;font:inherit;font-size:.84rem;cursor:pointer;max-width:260px}'
++'#lgPick select:hover{border-color:#6366f1}.lgp-ic{font-size:1.05rem}.lgp-sec{background:#eef2ff;border-radius:8px;padding:5px 9px;color:#1e3a8a}'
++'.lgp-flash{outline:3px solid #f59e0b!important}.lgp-tier{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:800;color:#fff;background:#64748b}'
++'.lgp-Tier1{background:#059669}.lgp-Tier2{background:#2563eb}.lgp-Tier3{background:#d97706}.lgp-SEN{background:#db2777}.lg-who{font-size:.78rem}'
++'@media print{#lgPick{display:none!important}}'
++'.lg-bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:4px 0 10px;font-size:.76rem;color:#334}'
 +'.lg-bar select,.lg-bar input{border:1px solid #c9d3e0;border-radius:7px;padding:3px 6px;font:inherit;font-size:.76rem;background:#fff;max-width:170px}'
 +'.lg-save{border:0;border-radius:8px;padding:5px 10px;background:#0b1f4d;color:#fff;font-weight:700;cursor:pointer;font-size:.76rem}'
 +'.lg-ok{color:#047857;font-weight:700}.lg-saved{outline:2px solid #10b981!important}'
@@ -13141,17 +13363,47 @@ function promptOf(ta){
   }
   return (got.join(' \u2014 ')||ta.placeholder||'').slice(0,200);
 }
+/* ---- responding-student picker (top-right): this class's list only, grouped by tier ---- */
+var TIERS=[['t1','Tier 1 \u00b7 challenge'],['t2','Tier 2 \u00b7 core'],['t3','Tier 3 \u00b7 support'],['sen','SEN']];
+function rg(c){ return (typeof _rosterGroups==='function'?_rosterGroups(c):null)||[]; }
+window.lgTier=function(c,name){ var t=''; rg(c).forEach(function(g){ TIERS.forEach(function(T){ if(!t&&(g[T[0]]||[]).indexOf(name)>=0) t=T[0]==='sen'?'SEN':'Tier '+T[0].slice(1); }); }); return t; };
+function pick(c){ try{ return JSON.parse(localStorage.getItem('ican_pick_'+c)||'{}'); }catch(e){ return {}; } }
+function setPick(c,o){ try{ localStorage.setItem('ican_pick_'+c,JSON.stringify(o)); if(o.sec) localStorage.setItem('ican_cursec_'+c,o.sec); }catch(e){} }
+window.lgPick=function(){ if(typeof CUR==='undefined'||!CUR.cls) return {}; var P=pick(CUR.cls); if(P.name) P.tier=lgTier(CUR.cls,P.name); return P; };
+var CLN={c1:'11 Advanced / 12 General',c2:'10 Advanced / 11 General',c3:'9 Advanced / 10 General',c4:'12 Advanced',c5:'7 Advanced / 8 General'};
+function pickerHTML(c){ var G=rg(c), P=pick(c);
+  if(!G.length){ /* no class list saved for this class yet: type the name */
+    if(!P.sec){ P.sec=CLN[c]||''; setPick(c,P); }
+    return '<b class="lgp-sec">'+H(P.sec)+'</b><input id="lgpName" value="'+H(P.name||'')+'" placeholder="Type the student\u2019s name" onchange="lgPickName(this.value.trim())" style="border:1.5px solid #c7d2fe;background:#f8faff;border-radius:10px;padding:6px 10px;font:inherit;font-size:.84rem;width:230px">'; }
+  if(!P.sec||!G.some(function(g){return g.grade===P.sec;})) P.sec=G[0].grade;
+  var g=G.filter(function(x){return x.grade===P.sec;})[0];
+  return (G.length>1?'<select id="lgpSec" onchange="lgPickSec(this.value)">'+G.map(function(x){ return '<option'+(x.grade===P.sec?' selected':'')+'>'+H(x.grade)+'</option>'; }).join('')+'</select>':'<b class="lgp-sec">'+H(P.sec)+'</b>')
+   +'<select id="lgpName" onchange="lgPickName(this.value)"><option value="">\u2014 choose a student \u2014</option>'
+   +TIERS.map(function(T){ var L=g[T[0]]||[]; return L.length?'<optgroup label="'+T[1]+'">'+L.map(function(n){ return '<option value="'+H(n)+'"'+(n===P.name?' selected':'')+'>'+H(n)+'</option>'; }).join('')+'</optgroup>':''; }).join('')+'</select>'
+   +(P.name?'<span class="lgp-tier lgp-'+(lgTier(c,P.name)||'x').replace(/\s/g,'')+'">'+H(lgTier(c,P.name))+'</span>':'');
+}
+window.lgPickSec=function(v){ var c=CUR.cls; setPick(c,{sec:v,name:''}); drawPicker(); paintBars(); };
+window.lgPickName=function(v){ var c=CUR.cls, P=pick(c); P.name=v; if(!P.sec){ var G=rg(c); P.sec=G[0]&&G[0].grade; } setPick(c,P); drawPicker(); paintBars(); };
+function drawPicker(){ var body=document.getElementById('body'), on=typeof CUR!=='undefined'&&CUR.id&&CUR.cls&&body&&document.getElementById('menu')&&document.querySelector('#app.wide');
+  var el=document.getElementById('lgPick'); if(!on){ if(el) el.remove(); return; }
+  var h=pickerHTML(CUR.cls); if(!h){ if(el) el.remove(); return; }
+  if(!el||!body.contains(el)){ if(el) el.remove(); el=document.createElement('div'); el.id='lgPick'; el.title='Student answering now: their answers are saved to the weekly report';
+    var anchor=body.querySelector('.evd-chips')||body.querySelector('.stage-head'); if(anchor) anchor.parentNode.insertBefore(el,anchor.nextSibling); else body.insertBefore(el,body.firstChild); }
+  el.innerHTML='<span class="lgp-ic">\ud83d\udc64</span>'+h; }
+function who(){ var P=lgPick(); return P.name?'<b>\ud83d\udc64 '+H(P.name)+'</b> <span class="lgp-tier lgp-'+(P.tier||'x').replace(/\s/g,'')+'">'+H(P.tier||'')+'</span> \u00b7 '+H(P.sec||''):'<span style="color:#b45309">\u261d Choose the student at the top of this step</span>'; }
+function paintBars(){ [].forEach.call(document.querySelectorAll('#body .lg-who'),function(e){ e.innerHTML=who(); }); }
+
 function sec(c){ try{ return localStorage.getItem('ican_cursec_'+c)||''; }catch(e){ return ''; } }
 
 function save(ta,bar,quiet){
   var t=(ta.value||'').trim(); if(!t){ if(!quiet) ta.focus(); return false; }
-  var c=CUR.cls,id=CUR.id,sk=CUR.stage,n=weekN(c,id); if(n==null) return false;
-  var a=get(c,n), idx=+ta.getAttribute('data-lg'), g=bar.querySelector('.lg-g').value, s=bar.querySelector('.lg-s').value.trim(), cs=bar.querySelector('.lg-c')?bar.querySelector('.lg-c').value:'';
-  var si=bar.querySelector('.lg-s'); if(!s&&g!=='Whole class'){ si.style.borderColor='#dc2626'; si.placeholder='\u2190 type the student\u2019s name'; if(!quiet) si.focus(); bar.querySelector('.lg-msg').innerHTML='<span style="color:#dc2626;font-weight:700">Add the student\u2019s name first</span>'; return false; } si.style.borderColor='';
-  if(cs){ try{ localStorage.setItem('ican_cursec_'+c,cs); }catch(e){} }
-  var e={id:id,sk:sk,i:idx,sec:cs,g:g,s:s,p:promptOf(ta),t:t,at:new Date().toISOString()};
-  a=a.filter(function(x){ return !(x.id===id&&x.sk===sk&&x.i===idx&&x.g===g&&x.sec===cs); }); a.push(e); put(c,n,a);
-  ta.classList.add('lg-saved'); bar.querySelector('.lg-msg').innerHTML='<span class="lg-ok">\u2713 Saved: '+H(s||g)+' \u00b7 '+new Date().toLocaleDateString('en-GB')+' '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' \u2192 Week '+n+' report</span>';
+  var c=bar.__c||CUR.cls,id=bar.__id||CUR.id,sk=bar.__sk||CUR.stage,n=weekN(c,id); if(n==null) return false;
+  var P=pick(c), a=get(c,n), idx=+ta.getAttribute('data-lg'), g=bar.querySelector('.lg-g').value, s=P.name||'', cs=P.sec||'';
+  if(!s&&g!=='Whole class'){ if(!quiet){ bar.querySelector('.lg-msg').innerHTML='<span style="color:#dc2626;font-weight:700">Choose the student at the top of this step first</span>'; var pk=document.getElementById('lgpName'); if(pk){ pk.focus(); pk.classList.add('lgp-flash'); setTimeout(function(){ pk.classList.remove('lgp-flash'); },1500); } } return false; }
+  var e={id:id,sk:sk,i:idx,sec:cs||P.sec||'',g:g,s:s,tier:s?lgTier(c,s):'',p:promptOf(ta),t:t,at:new Date().toISOString()};
+  /* one sample per answer box (per class section): a new save replaces the previous one */
+  a=a.filter(function(x){ return !(x.id===id&&x.sk===sk&&x.i===idx&&(x.sec||'')===cs); }); a.push(e); put(c,n,a);
+  ta.classList.add('lg-saved'); bar.querySelector('.lg-msg').innerHTML='<span class="lg-ok">\u2713 Saved: '+H(s||g)+(e.tier?' ('+e.tier+')':'')+' \u00b7 '+new Date().toLocaleDateString('en-GB')+' '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+' \u2192 Week '+n+' report</span>';
   return true;
 }
 window.lgSave=function(btn){ var bar=btn.closest('.lg-bar'), ta=bar.__ta; save(ta,bar); };
@@ -13169,13 +13421,15 @@ function bars(){
     if(ta.__lg) return; ta.__lg=1; ta.setAttribute('data-lg',i);
     var m=(ta.placeholder||'').match(/Group\s+([A-F0-9])\b/i), gv=m?'Group '+m[1].toUpperCase():'';
     var opts=['','Individual','Pair','Group A','Group B','Group C','Group D','Group E','Group F','Whole class'];
-    var b=document.createElement('div'); b.className='lg-bar'; b.__ta=ta;
-    b.innerHTML=(gs.length?'<select class="lg-c" title="Class section">'+gs.map(function(g){ return '<option'+(g===cur?' selected':'')+'>'+H(g)+'</option>'; }).join('')+'</select>':'')
+    var b=document.createElement('div'); b.className='lg-bar'; b.__ta=ta; b.__c=CUR.cls; b.__id=CUR.id; b.__sk=CUR.stage;
+    b.innerHTML='<span class="lg-who"></span>'
       +'<select class="lg-g" title="Who is answering">'+opts.map(function(o){ return '<option value="'+o+'"'+(o===gv?' selected':'')+'>'+(o||'Group / individual\u2026')+'</option>'; }).join('')+'</select>'
-      +'<input class="lg-s" list="lgNames" placeholder="Student who typed it">'
       +'<button class="lg-save" onclick="lgSave(this)">\ud83d\udcbe Save to weekly report</button><span class="lg-msg"></span>';
     ta.parentNode.insertBefore(b, ta.nextSibling);
+    /* typed and left the box with a student chosen → saved automatically */
+    ta.addEventListener('change',function(){ if(lgPick().name&&ta.value.trim()) save(ta,b,true); });
   });
+  paintBars();
   if(tas.length>1&&!body.querySelector('.lg-all')){ var last=body.querySelectorAll('.lg-bar'); last=last[last.length-1];
     var A=document.createElement('button'); A.className='lg-all'; A.textContent='\ud83d\udcbe Save all answers on this step'; A.onclick=lgSaveAll;
     var host=last.parentNode; while(host.parentNode&&host.parentNode!==body&&host.parentNode.closest&&host.parentNode.closest('#body')) host=host.parentNode; if(host.parentNode===body||body.contains(host)) host.parentNode.insertBefore(A, host.nextSibling); else body.appendChild(A); if(!body.contains(A)) body.appendChild(A); }
@@ -13183,10 +13437,14 @@ function bars(){
 window.lgBars=bars;
 function hook(){
   ['setStage','go'].forEach(function(fn){ var o=window[fn]; if(typeof o!=='function'||o.__lg) return;
-    var w=function(){ var r=o.apply(this,arguments); setTimeout(function(){ try{ bars(); }catch(e){} },30); return r; }; w.__lg=1; for(var k in o) w[k]=o[k]; window[fn]=w; });
+    var w=function(){ var r=o.apply(this,arguments); setTimeout(function(){ try{ bars(); drawPicker(); }catch(e){} },30); return r; }; w.__lg=1; for(var k in o) w[k]=o[k]; window[fn]=w; });
 }
 if(document.readyState==='complete') hook(); else window.addEventListener('load',hook);
 window.lgStep=STEP;
+/* the site restores typed answers by position; leave our added controls out of that list */
+function fixFields(){ if(typeof window.fields!=='function'||window.fields.__lg) return;
+  var f=function(){ return [].filter.call(document.querySelectorAll('#body textarea, #body select, #body input, #body .rate'),function(el){ return !el.closest('.lg-bar,.rl-card,.evd-tip,.wcp-ai'); }); }; f.__lg=1; window.fields=f; }
+fixFields(); if(document.readyState!=='complete') window.addEventListener('load',fixFields);
 })();
 </script>
 <script id="wkrJs">/* ===== Weekly Teaching & Evidence Report =====
@@ -13214,7 +13472,7 @@ var css=''
 +'.wkr .obj li{margin:2px 0}.wkr .muted{color:#667;font-size:12px}.wkr .std{border-left:6px solid var(--c);font-weight:700}'
 +'.wkr .ck label{display:flex;gap:5px;align-items:flex-start;font-size:12.5px;margin:1px 0}.wkr .ck input{width:auto}'
 +'.wkr .sig{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}.wkr .sig div{border-top:1px solid #333;padding-top:4px;font-size:12.5px}'
-+'@media print{.wkr .wkr-x{display:none!important}.wkr .auto{background:transparent!important}}'+'.wkr .auto{background:#ecfdf5}.wkr .tiers td{text-align:center}.wkr .foot{font-size:11px;color:#777;margin-top:10px}'
++'@media print{.wkr .wkr-x{display:none!important}.wkr .auto{background:transparent!important}}'+'.wkr .auto{background:#ecfdf5}.wkr .tierb{display:inline-block;border-radius:999px;padding:0 7px;font-size:11px;font-weight:800;color:#fff;background:#64748b}.wkr .tTier1{background:#059669}.wkr .tTier2{background:#2563eb}.wkr .tTier3{background:#d97706}.wkr .tSEN{background:#db2777}.wkr .tiers td{text-align:center}.wkr .foot{font-size:11px;color:#777;margin-top:10px}'
 +'@media print{body.wkr-printing>*:not(#wkrOv){display:none!important} body.wkr-printing #wkrOv,body.wkr-printing #wkrOv *{visibility:visible!important}'
 +' html:has(body.wkr-printing),body.wkr-printing{background:#fff!important}'
 +' body.wkr-printing #wkrOv{position:static!important;display:block!important;background:#fff;padding:0;overflow:visible} body.wkr-printing #wkrBar{display:none!important}'
@@ -13267,7 +13525,10 @@ function sheet(c,id){
      +LOG.map(function(e,j){ return {e:e,j:j}; }).sort(function(a,b){ var ia=ids.indexOf(a.e.id), ib=ids.indexOf(b.e.id); if(ia!==ib) return ia-ib; var so=Object.keys(STEP); return so.indexOf(a.e.sk)-so.indexOf(b.e.sk)||(a.e.at<b.e.at?-1:1); })
       .map(function(o){ var e=o.e, L=C.lessons[e.id], d=new Date(e.at); return '<tr><td>'+H(d.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}))+'<div class="muted">'+H(d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))+'</div></td>'
         +'<td><b>'+H(L?lname(L,e.id).split(' ')[0]:e.id)+'</b> \u00b7 '+H(STEP[e.sk]||e.sk)+'</td>'
-        +'<td><b>'+H(e.s||'\u2014')+'</b><div class="muted">'+H([e.sec,e.g].filter(Boolean).join(' \u00b7 '))+'</div></td><td class="muted">'+H((e.p||'').slice(0,140))+'</td><td style="white-space:pre-wrap">'+H(e.t)+'</td>'
+        +'<td><b>'+H(e.s||'\u2014')+'</b>'+(e.tier?' <span class="tierb t'+e.tier.replace(/\s/g,'')+'">'+H(e.tier)+'</span>':'')+'<div class="muted">'+H([e.sec,e.g].filter(Boolean).join(' \u00b7 '))+'</div></td><td class="muted">'+H((e.p||'').slice(0,140))+'</td><td style="white-space:pre-wrap">'+(e.wcp?'<b>'+H(e.wcp.kind)+'</b> \u00b7 draft 1: '+(e.wcp.m1!=null?e.wcp.m1+'/10':'\u2013')+' ('+e.wcp.w1+' words) \u00b7 final: '+(e.wcp.m2!=null?e.wcp.m2+'/10':'\u2013')+(e.wcp.w2?' ('+e.wcp.w2+' words)':'')+(e.wcp.flag?'<div style="color:#b91c1c;font-weight:700">\u26d4 Marked 0: '+H(e.wcp.flag)+'</div>':'')+(e.wcp.ai?'<div style="color:#6d28d9;font-size:11.5px">\u2728 AI feedback given</div>':'')
+         +'<div class="muted" style="white-space:pre-wrap">'+H(e.t.slice(0,600))+(e.t.length>600?'\u2026':'')+'</div>'
+         +(e.wcp.fb?'<div style="font-size:12px;margin-top:3px"><b>Feedback (draft 1):</b> '+H(e.wcp.fb.slice(0,300))+'</div>':'')
+         +(e.wcp.c2?'<div style="font-size:12px"><b>Feedback (final):</b> '+H(e.wcp.c2.slice(0,300))+'</div>':''):H(e.t))+'</td>'
         +'<td class="wkr-x"><button onclick="wkrDel('+o.j+')" title="Remove from report" style="border:0;background:none;cursor:pointer;color:#b91c1c">\u2715</button></td></tr>'; }).join('')+'</table>':'')
    /* C · standards */
    +'<h2>'+SX()+'. Evidence collected against the evaluation standards</h2><table><tr><th style="width:20%">Standard</th><th style="width:24%">Where it happened this week</th><th style="width:30%">Evidence collected (tick)</th><th>Notes / file name</th><th style="width:9%">Self-rating<br>(0\u20135)</th></tr>'
@@ -13337,12 +13598,18 @@ function autoFill(c,W,o){
   var pick=LOG.filter(function(e){return e.s;}).concat(LOG.filter(function(e){return !e.s;})), used={}, r=0;
   pick.forEach(function(e){ if(r>5) return; var who=e.s||[e.sec,e.g].filter(Boolean).join(' '); if(!who||used[who+e.id+e.sk]) return; used[who+e.id+e.sk]=1;
     if(o['sn'+r]!=null||o['sw'+r]!=null){ r++; return; }
-    var L=C.lessons[e.id]; A['sn'+r]=who+(e.s&&e.g&&e.g!=='Individual'?' ('+e.g+')':'');
+    var L=C.lessons[e.id]; A['sn'+r]=who+(e.tier?' \u00b7 '+e.tier:'')+(e.s&&e.g&&e.g!=='Individual'?' ('+e.g+')':'');
     A['sl'+r]=(L?lname(L,e.id).split(' ')[0]:e.id)+' \u00b7 '+(STEP[e.sk]||e.sk);
     A['st'+r]=e.sk==='exit'?'Exit ticket':e.sk==='kwl'?'KWL / entry check':/^(Group|Pair|Whole)/.test(e.g)?'Group answer (in class)':'Other';
     A['sm'+r]=new Date(e.at).toLocaleDateString('en-GB');
     A['sw'+r]=e.t.replace(/\s+/g,' ').slice(0,110); r++; });
   if(LOG.some(function(e){return /^Group/.test(e.g);})) A.rg=true;
+  Object.keys(window.wcpData||{}).filter(function(k){ return ids.some(function(x){ return k.indexOf(c+'|'+x+'|')===0; }); }).forEach(function(k,i){
+    var E=LOG.filter(function(e){ return e.wcp&&e.wcp.key===k; }); if(!E.length) return;
+    function av(f){ var v=E.map(function(e){return e.wcp[f];}).filter(function(x){return x!=null;}); return v.length?Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10:null; }
+    var a1=av('m1'), a2=av('m2'); if(a1!=null) A['w1_'+i]=a1; if(a2!=null) A['w2_'+i]=a2;
+    var both=E.filter(function(e){ return e.wcp.m1!=null&&e.wcp.m2!=null; }); if(both.length){ A['wi_'+i]=both.filter(function(e){ return e.wcp.m2>e.wcp.m1; }).length; A['wt_'+i]=both.length; }
+    A['k2.3_1']=true; });
   if(LOG.some(function(e){return e.sk==='kwl';})&&LOG.some(function(e){return e.sk==='exit';})) A['k2.3_0']=true;
   if(window.rlSaved&&rlSaved(c)&&LOG.some(function(e){return /^Group/.test(e.g);})) A['ksc_0']=true;
   Object.keys(A).forEach(function(k){ if(o[k]!=null) delete A[k]; });
