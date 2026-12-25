@@ -12903,6 +12903,7 @@ function inject(){
 var css=''
 +'.wcp-essay p{margin:0 0 10px;line-height:1.9}.wcp-essay p:last-child{margin:0}'
 +'.wcp-now{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:13.5px}.wcp-now span:last-child{display:block;font-size:12px;color:#047857}@media print{.wcp-now{display:none!important}}'
++'#wcpMsg:empty{display:none}#wcpMsg{flex-basis:100%;text-align:center}#wcpMsg{display:block;margin:0 auto;max-width:max-content;background:rgba(6,95,70,.92);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:5px 14px}'
 +'.wcp-ess{background:#fff7ed;border:1px solid #fdba74;border-left:6px solid #ea580c;border-radius:8px;padding:7px 11px;margin:8px 0;font-size:.9rem;color:#7c2d12}'
 +'.wcp-tpts{margin:6px 0 4px;padding-left:22px}.wcp-tpts li{margin:3px 0;font-weight:600}'
 +'.wcp-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0}.wcp-cta span{font-size:.82rem;color:#556}'
@@ -12910,7 +12911,7 @@ var css=''
 +'#wcpBar{position:sticky;top:0;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 10px;max-width:820px}'
 +'#wcpBar button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.9rem;background:#fff;color:#1f2a44;box-shadow:0 2px 8px rgba(0,0,0,.2)}'
 +'#wcpBar button.pri{background:#1f2a44;color:#fff}'
-+'.wcp-ai{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.wcp-aibtn{border:0;border-radius:9px;padding:8px 14px;background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;font-weight:700;cursor:pointer;font-size:13px}.wcp-aibtn:disabled{opacity:.6;cursor:wait}'+'.wcp-aihint{font-size:11.5px;color:#667}.wcp-aiout{flex-basis:100%;font-size:12.5px}.wcp-aiok{color:#047857;font-weight:700}.wcp-aierr{color:#b91c1c;font-weight:700}.wcp-aiwait{color:#6d28d9}'+'@media print{.wcp-ai{display:none!important}}'
++'.wcp-ai{margin:6px 0 2px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.wcp-aibtn.eox-btn{font-size:13.5px}.wcp-aibtn:disabled{opacity:.7;cursor:wait}.wcp-aiout .eox-fbw{font-size:13px}'+'.wcp-aihint{font-size:11.5px;color:#667}.wcp-aiout{flex-basis:100%;font-size:12.5px}.wcp-aiok{color:#047857;font-weight:700}.wcp-aierr{color:#b91c1c;font-weight:700}.wcp-aiwait{color:#6d28d9}'+'@media print{.wcp-ai{display:none!important}}'
 +'.wcp-sheet{background:#fff;color:#111;max-width:800px;margin:0 auto 16px;padding:34px 40px;border-radius:6px;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.35;box-shadow:0 4px 18px rgba(0,0,0,.25)}'
 +'.wcp-sheet h1{font-size:18px;margin:0 0 8px}.wcp-sheet h2{font-size:14.5px;margin:12px 0 6px}'
 +'.wcp-line{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}.wcp-line label{display:flex;gap:6px;align-items:center}'
@@ -12971,14 +12972,14 @@ function sheet(D){
    +'<tr><td class="hd" colspan="2">Writing rubric</td></tr><tr><td colspan="2" style="padding:0">'+marks('m2')+'</td></tr>'
    +'<tr><td class="hd" colspan="2">Teacher comment</td></tr><tr><td colspan="2">'+field('c2','mid','')+'</td></tr>'
    +'</table></div>'
-   +'<input type="hidden" data-f="ai1"><input type="hidden" data-f="ai2"><input type="hidden" data-f="pst1"><input type="hidden" data-f="pst2"><input type="hidden" data-f="flag1"><input type="hidden" data-f="flag2">'
+   +'<input type="hidden" data-f="ai1"><input type="hidden" data-f="ai2"><input type="hidden" data-f="pst1"><input type="hidden" data-f="pst2"><input type="hidden" data-f="flag1"><input type="hidden" data-f="flag2"><input type="hidden" data-f="aiH1"><input type="hidden" data-f="aiH2">'
    +'<p style="font-size:11px;color:#777;margin-top:10px">\u00a9 Emad Ali Mohamed, Dr. \u00b7 iCAN Academy \u00b7 My Classes</p></div>';
 }
 
 /* AI corrective feedback — same Gemini proxy as the online End-of-Term writing (Google Apps Script; no API key in this page) */
 var AI_URL='https://script.google.com/macros/s/AKfycbxXn62EDOnSaVWfo2_7xrf6nQBSCUIuDZvvVQCPwGkmQEvZ4MrpwV-J51hMjphblg8QlQ/exec';
-function aiBox(n){ return '<div class="wcp-ai"><button type="button" class="wcp-aibtn" onclick="wcpAI('+n+')">\u2728 Submit '+(n===1?'first draft':'final draft')+' for AI feedback</button>'
-  +'<span class="wcp-aihint">Fills in '+(n===1?'the marks, weaknesses, strengths and overall feedback':'the re-mark and the teacher comment')+' from the rubric. The teacher checks and edits before printing.</span><div class="wcp-aiout" data-ai="'+n+'"></div></div>'; }
+function aiBox(n){ return '<div class="wcp-ai eox-ai"><button type="button" class="eox-btn pri wcp-aibtn" onclick="wcpAI('+n+')">\u2728 Get detailed AI feedback (Gemini)</button>'
+  +'<span class="wcp-aihint">'+(n===1?'First draft':'Final draft')+': Gemini reads it, marks it against the rubric and fills in '+(n===1?'the marks, weaknesses, strengths and overall feedback':'the re-mark and the teacher comment')+'. You check and edit.</span><div class="wcp-aiout" data-ai="'+n+'"></div></div>'; }
 function fv(f){ var e=document.querySelector('#wcpSheet [data-f="'+f+'"]'); return e?e.value:''; }
 function setv(f,v){ var e=document.querySelector('#wcpSheet [data-f="'+f+'"]'); if(e) e.value=v; }
 function half(lv){ lv=Math.max(0,Math.min(5,+lv||0)); return Math.round(lv/5*4)/2; }
@@ -13007,19 +13008,19 @@ window.wcpAI=function(n){
   var essay=fv('r'+n).trim(), out=document.querySelector('#wcpSheet [data-ai="'+n+'"]'), btn=out.parentNode.querySelector('.wcp-aibtn');
   if(!fv('name').trim()){ out.innerHTML='<span class="wcp-aierr">Type the student\u2019s name at the top of the sheet first, so the work is saved to the weekly report.</span>'; var ne=document.querySelector('#wcpSheet [data-f="name"]'); ne.focus(); ne.scrollIntoView({block:'center'}); ne.style.outline='2px solid #dc2626'; return; }
   var R=integrity(D,n,essay);
-  if(R.length){ zeroMark(n,R); out.innerHTML='<span class="wcp-aierr">\u26d4 Marked 0: '+H(R.join(' '))+'</span>'; refresh(); save(); wcpToReport(true); return; }
+  if(R.length){ zeroMark(n,R); out.innerHTML='<div class="eox-fbw" style="margin-top:10px"><h3>\ud83e\udd16 AI-assisted feedback \u00b7 rubric</h3><div class="est"><b>0 / 25</b> \u2192 <b>0 / 10</b> <span>Level 0 in every criterion.</span></div><div class="cr"><ul class="fx">'+R.map(function(x){return '<li>'+H(x)+'</li>';}).join('')+'<li>Write your own answer in your own words, typed directly into the box.</li></ul></div></div>'; setv('aiH'+n,out.innerHTML); refresh(); save(); wcpToReport(true); return; }
   setv('flag'+n,'');
   var tf=n===1?['m1TC','m1Str','m1Voc','m1Gr','m1S&P','w1','w2','s1','s2','fb']:['m2TC','m2Str','m2Voc','m2Gr','m2S&P','c2'];
   if(tf.some(function(f){ return String(fv(f)).trim(); })&&!confirm('Some marks or comments are already filled in. Replace them with the AI feedback?')) return;
-  btn.disabled=true; btn.textContent='\u23f3 Reading the '+(n===1?'first':'final')+' draft\u2026';
-  out.innerHTML='<span class="wcp-aiwait">Sending for AI feedback \u2014 this usually takes 10\u201330 seconds\u2026</span>';
+  btn.disabled=true; btn.textContent='\u23f3 Gemini is reading your essay\u2026';
+  out.innerHTML='<div class="eox-aimsg wait">\u23f3 Sending your essay for AI feedback \u2014 this usually takes 10\u201330 seconds\u2026</div>';
   var rub=D.rubric.slice(0,5).map(function(r){ return r[1]+' ('+r[0]+'): '+r[2]+' | Levels 0\u20135 (5 = fully met)'; }).join('\n')
     +'\nSTRICT RULES: mark ONLY against these standards. Give level 0 in EVERY criterion if the text is blank, nonsense, off-topic, copied from the task or a model, or clearly not the student\u2019s own writing, and say why in overall.'
     +(D.min?'\nThe task is a 3\u20135 paragraph essay of at least '+D.min+' words; this essay has '+words(essay)+' words. Below the minimum or fewer than 3 paragraphs lowers Task completion and Structure.':'')
     +(n===2&&fv('fb')?'\nThis is the FINAL draft. Feedback given on the first draft: '+fv('fb').slice(0,600)+' \u2014 comment on whether the student acted on it.':'');
   var task=[D.head,D.scen?'Scenario: '+D.scen:'',D.extra].filter(Boolean).join(' ');
   var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){ if(ctl) ctl.abort(); },90000);
-  function done(){ btn.disabled=false; btn.textContent='\u2728 Ask AI again'; }
+  function done(){ btn.disabled=false; btn.textContent='\u2728 Ask again'; }
   fetch(AI_URL,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify({task:task,points:(D.points||[]).map(function(p){return p.replace(/^\d\.\s*/,'');}),words:D.words,rubric:rub,essay:essay})})
   .then(function(r){ clearTimeout(to); return r.text().then(function(tx){ try{ return JSON.parse(tx); }catch(e){ var er=new Error('bad'); er.status=r.status||-1; throw er; } }); })
@@ -13036,7 +13037,12 @@ window.wcpAI=function(n){
       var s1=0; COLS.forEach(function(c){ var v=parseFloat(fv('m1'+c)); if(!isNaN(v)) s1+=v; }); var s2=C.reduce(function(a,c){ return a+half(c.level); },0);
       setv('c2',[J.overall||'', fv('m1TC')!==''?'First draft '+s1+'/10 \u2192 final draft '+s2+'/10.':'', 'Still to improve: '+byLow.slice(0,2).map(function(o){return o.c.name+' \u2013 '+o.c.improve;}).join(' '), cl].filter(Boolean).join('\n'));
     }
-    out.innerHTML='<span class="wcp-aiok">\u2713 AI feedback added '+new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' \u2014 check and edit it before printing.</span>';
+    var sum=0, h='<div class="eox-fbw" style="margin-top:10px;border-color:#c9b8ff;background:#faf8ff"><h3>\u2728 Detailed AI feedback \u00b7 '+(n===1?'first draft':'final draft')+'</h3>';
+    C.forEach(function(c){ var lv=Math.max(0,Math.min(5,+c.level||0)); sum+=lv; h+='<div class="cr"><div class="ch"><span>'+H(c.name)+'</span><span class="lvl l'+Math.max(1,lv)+'">Level '+lv+' \u00b7 '+half(lv)+'/2</span></div><ul class="gd"><li>'+H(c.strength)+'</li></ul><ul class="fx"><li>'+H(c.improve)+'</li></ul></div>'; });
+    h+='<div class="est"><b>'+sum+' / 25</b> \u2192 <b>'+C.reduce(function(a,c){return a+half(c.level);},0)+' / 10</b> on this sheet <span>Filled into the marking boxes below. Teacher confirms the final mark.</span></div><p>'+H(J.overall||'')+'</p>';
+    if(corr.length) h+='<p><b>Corrections:</b><br>'+corr.map(function(c){ return '<s>'+H(c.wrong)+'</s> \u2192 <b>'+H(c.right)+'</b>'; }).join('<br>')+'</p>';
+    h+='<div class="eox-aimsg" style="background:#ecfdf5;color:#065f46;margin-top:6px">\u2713 Added '+new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' and saved to the weekly report.</div></div>';
+    out.innerHTML=h; setv('aiH'+n,h);
     var tag=document.querySelector('#wcpSheet [data-f="ai'+n+'"]'); if(tag) tag.value=new Date().toISOString();
     refresh(); save(); if(fv('name').trim()) wcpToReport(true); done(); })
   .catch(function(e){ clearTimeout(to); var msg;
@@ -13044,7 +13050,7 @@ window.wcpAI=function(n){
     else if(e&&e.server) msg=H(e.message);
     else if(e&&e.status) msg='The feedback server sent an unexpected reply. Please try again later.';
     else msg='This device or network could not reach the feedback server. School networks sometimes block outside connections \u2014 try another network.';
-    out.innerHTML='<span class="wcp-aierr">\u26a0 '+msg+'</span>'; done(); });
+    out.innerHTML='<div class="eox-aimsg err">\u26a0 '+msg+'</div>'; done(); });
 };
 
 /* 4 · open, save (this device), totals, word counts, print */
@@ -13070,13 +13076,14 @@ window.openWCP=function(key){
     ov.addEventListener('focusin',function(ev){ if(ev.target) ev.target.__len=(ev.target.value||'').length; }); ov.addEventListener('change',function(){ refresh(); save(); }); }
   ov.innerHTML='<div id="wcpBar"><button class="pri" onclick="wcpPrint()">\ud83d\udda8 Print / Save as PDF</button>'
     +'<button class="pri" style="background:#047857" onclick="wcpToReport()">\ud83d\udcbe Save to weekly report</button><button onclick="wcpNext()">\u2795 Next student</button>'
-    +'<button onclick="wcpClear()">\u21ba Clear this sheet</button><button onclick="closeWCP()">\u2715 Close</button><span id="wcpMsg" style="flex-basis:100%;text-align:center;font-weight:700;color:#fff;text-shadow:0 1px 2px #000"></span></div>'+sheet(D);
+    +'<button onclick="wcpClear()">\u21ba Clear this sheet</button><button onclick="closeWCP()">\u2715 Close</button><span id="wcpMsg"></span></div>'+sheet(D);
   var o=load(key); document.querySelectorAll('#wcpSheet [data-f]').forEach(function(e){ var v=o[e.getAttribute('data-f')]; if(v==null) return; if(e.type==='checkbox') e.checked=!!v; else e.value=v; });
   var P=window.lgPick?lgPick():{};
   /* a different student is chosen: keep the previous student's work in the report, then give this student a fresh sheet */
   if(P.name&&fv('name')&&fv('name')!==P.name){ wcpToReport(true); try{ localStorage.removeItem(sk(key)); }catch(e){} document.querySelectorAll('#wcpSheet [data-f]').forEach(function(e){ if(e.type==='checkbox') e.checked=false; else e.value=''; }); }
   if(P.name&&!fv('name')){ setv('name',P.name); if(!fv('cls')) setv('cls',P.sec||''); if(!fv('date')) setv('date',new Date().toLocaleDateString('en-GB')); save(); }
   var tg=document.querySelector('#wcpSheet [data-f="name"]'); if(tg&&P.tier&&fv('name')===P.name) tg.insertAdjacentHTML('afterend',' <span class="lgp-tier lgp-'+P.tier.replace(/\s/g,'')+'">'+H(P.tier)+'</span>');
+  [1,2].forEach(function(k){ var hv=fv('aiH'+k), o2=document.querySelector('#wcpSheet [data-ai="'+k+'"]'); if(hv&&o2){ o2.innerHTML=hv; var b2=o2.parentNode.querySelector('.wcp-aibtn'); if(b2) b2.textContent='\u2728 Ask again'; } });
   var sh=document.getElementById('wcpSheet'); if(sh) sh.insertAdjacentHTML('afterbegin',P.name&&fv('name')===P.name
     ?'<div class="wcp-now">\u270d\ufe0f At the board: <b>'+H(P.name)+'</b> <span class="lgp-tier lgp-'+(P.tier||'x').replace(/\s/g,'')+'">'+H(P.tier||'')+'</span> \u00b7 '+H(P.sec||'')+' <span>\u2014 writes, gets AI feedback, then your marks and comments. Everything is saved to the weekly report.</span></div>'
     :'<div class="wcp-now" style="background:#fff7ed;color:#9a3412">\u261d No student chosen: pick one at the top of the lesson step, or type the name below.</div>');
