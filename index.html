@@ -10442,6 +10442,8 @@ window.addEventListener('load',function(){
   var oW=window.openWKR; if(oW) window.openWKR=function(){ var r=oW.apply(this,arguments); fixWeeks(document.getElementById('wkrOv')); return r; };
   var oX=window.openWCP; if(oX) window.openWCP=function(){ var r=oX.apply(this,arguments); fixWeeks(document.getElementById('wcpOv')); return r; };
 });
+/* the front page was first drawn before this script loaded: redraw it so the Term tabs show straight away */
+if(document.querySelector('#app .classes')&&!document.querySelector('#app .term-tabs')){ try{ window.renderClasses(); }catch(e){} }
 })();
 </script>
 <script id="t2Blocks">/* ===== Term 2 blocks: book-audio "listen", paragraph questions, note grids, checklists + natural-voice read-aloud ===== */
