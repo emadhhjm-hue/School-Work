@@ -9447,7 +9447,7 @@ addEventListener("keydown",function(e){ if(e.key==="Escape") lionClose(); });
 .eot-spec button.pdf{background:#fff3c4;color:#6b4a00}
 #specOv{position:fixed;inset:0;z-index:9300;display:none;align-items:center;justify-content:center;padding:12px 12px 78px;background:rgba(10,30,20,.62);box-sizing:border-box}
 #specOv.open{display:flex}
-#pdfOv{z-index:9600!important}
+#pdfOv{z-index:100001!important}
 .spec-box{background:#fff;border-radius:16px;width:min(1240px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .spec-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#0f6b39;color:#fff}
 .spec-bar h3{margin:0;font-size:1.02rem;flex:1;min-width:220px}
@@ -10943,7 +10943,7 @@ window.wcpToReport=function(quiet){
   var name=fv('name').trim(), r1=fv('r1').trim(), r2=fv('r2').trim();
   if(!name){ if(!quiet){ msg.textContent='Type the student\u2019s name at the top of the sheet first.'; var e=document.querySelector('#wcpSheet [data-f="name"]'); e.focus(); e.style.outline='2px solid #dc2626'; } return false; }
   if(!r1&&!r2){ if(!quiet) msg.textContent='Nothing written yet.'; return false; }
-  var p=CUR_KEY.split('|'), c=p[0], id=p[1], n=null; (COURSES[c].weeks||[]).forEach(function(w,i){ if((w.lessons||[]).indexOf(id)>=0) n=w.n||i+1; }); if(n==null) return false;
+  var p=CUR_KEY.split('|'), c=p[0], id=p[1], n=D.wkN||null; if(n==null) (COURSES[c].weeks||[]).forEach(function(w,i){ if((w.lessons||[]).indexOf(id)>=0) n=w.n||i+1; }); if(n==null) return false;
   var cs=fv('cls')||'';
   /* one sample per writing task (per class section) */
   var a=lgGet(c,n).filter(function(x){ return !(x.wcp&&x.wcp.key===CUR_KEY&&(x.sec||'')===cs); });
@@ -10989,6 +10989,7 @@ function hookBlock(){ var o=window.block; if(typeof o!=='function'||o.__wcp) ret
 inject();
 hookBlock(); if(document.readyState!=='complete') window.addEventListener('load',hookBlock);
 window.wcpData=DATA;
+window.wcpCriteria=criteria;
 window.wcpReinject=inject;
 })();
 </script>
@@ -11754,18 +11755,51 @@ window.ckOnline=function(wk){ var K=find(wk); if(!K) return; CK={K:K,wk:wk};
    +'<h3 class="ck-h">Part B · Grammar <small>'+K.grammar.length+' marks · '+H(K.gpoint)+' + review</small></h3>'+qHTML('g',K.grammar,n1+1)
    +'<h3 class="ck-h">Part C · Reading <small>'+K.reading.qs.length*MK.r+' marks — read the text and answer</small></h3><div class="ck-text"><h4>'+H(K.reading.title)+'</h4>'+K.reading.text.map(function(p,i){ return '<p><span class="ck-pl">'+(i+1)+'</span>'+H(p)+'</p>'; }).join('')+'</div>'+qHTML('r',K.reading.qs,n2+1)
    +(W?'<h3 class="ck-h">Part D · Writing <small>25 marks · choose ONE prompt · '+W.min+'–'+W.max+' words</small></h3>'+W.prompts.map(function(p,i){ return '<label class="ck-pr"><input type="radio" name="ckPrompt" value="'+i+'"'+(sv&&sv.p===i?' checked':'')+'> <b>Prompt '+(i+1)+'.</b> '+H(p)+'</label>'; }).join('')
-       +'<textarea id="ckW" rows="12" placeholder="Choose a prompt above, then write your answer here…" oninput="ckWC()">'+H(sv&&sv.w||'')+'</textarea><div class="ck-wc" id="ckWc">0 words</div><details class="ck-rd"><summary>📋 Writing rubric (how your writing is marked)</summary>'+rubricHTML()+'</details>':'')
-   +'<div class="ck-act"><button class="btn pri" onclick="ckSubmit()">✅ Submit & check</button>'+(W?'<button class="btn" onclick="ckPDF('+wk+',false,true)">🖨 Writing booklet with my text (PDF)</button>':'')+'</div><div id="ckRes"></div></div></div>';
+       +'<div class="ck-wsheet"><button type="button" class="btn pri" onclick="ckWrite()">✍ Write online · AI feedback (Gemini)</button><span class="ck-wstat" id="ckWstat"></span>'
+       +'<div class="ck-whint">Choose a prompt, type your name, then open your writing sheet: write your first draft, get instant AI feedback (Gemini), then improve it in your final draft. Your work is saved on this device and in the weekly report.</div></div>':'')
+   +'<div class="ck-act"><button class="btn pri" onclick="ckSubmit()">✅ Submit & check</button>'+(W?'<button class="btn" onclick="ckPDF('+wk+',false,true)">🖨 Writing booklet with my text, marks & feedback (PDF)</button>':'')+'</div><div id="ckRes"></div></div></div>';
   o.classList.add('open'); document.body.style.overflow='hidden';
   if(sv&&sv.a){ Object.keys(sv.a).forEach(function(k){ var r=o.querySelector('input[name="'+k+'"][value="'+sv.a[k]+'"]'); if(r) r.checked=true; }); }
-  if(W) ckWC(); };
+  if(W) ckWStat(); };
+function slug(t){ return String(t||'').trim().toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,'_').slice(0,40)||'student'; }
+function wkeyOf(wk,p,name){ return CUR.cls+'|ck'+wk+'|p'+(p+1)+'|'+slug(name); }
+function wsaved(k){ try{ return JSON.parse(localStorage.getItem('ican_wcp_'+k)||'{}'); }catch(e){ return {}; } }
+function wtot(o,pre){ var t=0,n=0; ['TC','Str','Voc','Gr','S&P'].forEach(function(c){ var v=parseFloat(o[pre+c]); if(!isNaN(v)){ t+=Math.max(0,Math.min(2,v)); n++; } }); return n?Math.round(t*10)/10:null; }
+function wcount(t){ return (String(t||'').trim().match(/\S+/g)||[]).length; }
+function splitPrompt(txt){ var m=String(txt).match(/^([\s\S]*?)\(1\)\s*([\s\S]*?)[;,]?\s*\(2\)\s*([\s\S]*?)[;,]?\s*\(3\)\s*([\s\S]*)$/);
+  if(!m) return {scen:txt,points:[]};
+  return {scen:m[1].replace(/\s*In your [^:.]*:\s*$/i,'').trim(),points:[m[2],m[3],m[4]].map(function(x){ return x.replace(/[;.\s]+$/,'').replace(/^./,function(c){return c.toUpperCase();})+'.'; })}; }
+function ckDef(K,wk,p){ var W=K.writing, sp=splitPrompt(W.prompts[p]), para=W.max<=130, wd=W.min+'–'+W.max+' words';
+  var D={kind:para?'Checkpoint Writing · Paragraph':'Checkpoint Writing · Essay',btn:'',week:String(wk),wkN:wk,title:K.title+' · Prompt '+(p+1),cls:cname(),head:'',scen:sp.scen,points:sp.points,extra:'',words:wd,modelText:''};
+  D.rubric=(window.wcpCriteria?wcpCriteria([],wd,K.gpoint):[['TC','Task completion',''],['Str','Structure & ideas',''],['Voc','Vocabulary',''],['Gr','Grammar',''],['S&P','Spelling & punctuation','']]);
+  if(para){ D.pmin=W.min; D.rubric[0][2]='Write one well-organised paragraph ('+wd+') that covers every point of the task. '+D.rubric[0][2]; }
+  else { D.ps='3–5'; D.min=W.min; D.rubric[0][2]='Write a 3–5 paragraph essay (introduction, body paragraphs, conclusion) of at least '+W.min+' words that covers every point of the task. '+D.rubric[0][2]; }
+  return D; }
+function curW(){ if(!CK) return null; var nm=((document.getElementById('ckName')||{}).value||'').trim(), pr=document.querySelector('#ckOv input[name="ckPrompt"]:checked'); if(!nm||!pr) return null; var k=wkeyOf(CK.wk,+pr.value,nm); return {k:k,o:wsaved(k),p:+pr.value,name:nm}; }
+window.ckWStat=function(){ var el=document.getElementById('ckWstat'); if(!el) return; var c=curW();
+  if(!c){ el.innerHTML='Choose a prompt and type your name first.'; return; }
+  var o=c.o, r1=wcount(o.r1), r2=wcount(o.r2), m1=wtot(o,'m1'), m2=wtot(o,'m2'), m=m2!=null?m2:m1;
+  el.innerHTML=(r1||r2?'<b>'+(r2?'Final draft: '+r2:'First draft: '+r1)+' words</b>':'Not started yet')+(m!=null?' · mark <b>'+m+'/10</b> (= '+(Math.round(m*25)/10)+'/25)':'')+(o.ai1||o.ai2?' · ✨ AI feedback received':''); };
+window.ckWrite=function(){ var K=CK&&CK.K; if(!K||!K.writing) return; var nm=(document.getElementById('ckName').value||'').trim(), pr=document.querySelector('#ckOv input[name="ckPrompt"]:checked');
+  if(!nm){ alert('Please write your name first.'); document.getElementById('ckName').focus(); return; }
+  if(!pr){ alert('Please choose Prompt 1 or Prompt 2 first.'); return; }
+  if(typeof openWCP!=='function'||!window.wcpData){ alert('The writing sheet is still loading — please try again in a moment.'); return; }
+  var p=+pr.value, k=wkeyOf(CK.wk,p,nm); wcpData[k]=ckDef(K,CK.wk,p);
+  try{ var s0=JSON.parse(localStorage.getItem(skey(CK.wk))||'{}'); s0.name=nm; s0.p=p; localStorage.setItem(skey(CK.wk),JSON.stringify(s0)); }catch(e){}
+  var lp=window.lgPick; window.lgPick=function(){ return {name:nm,sec:cname(),tier:window.lgTier?lgTier(CUR.cls,nm):''}; };
+  try{ openWCP(k); } finally { window.lgPick=lp; }
+  var d=document.querySelector('#wcpSheet [data-f="date"]'); if(d&&!d.value){ d.value=new Date().toLocaleDateString('en-GB'); d.dispatchEvent(new Event('change',{bubbles:true})); } };
+(function(){ var t=setInterval(function(){ if(typeof window.closeWCP!=='function') return; clearInterval(t); var c0=window.closeWCP; window.closeWCP=function(){ var r=c0.apply(this,arguments); try{ ckWStat(); }catch(e){} return r; }; },300); })();
+document.addEventListener('change',function(e){ if(e.target&&(e.target.name==='ckPrompt'||e.target.id==='ckName')) ckWStat(); });
+document.addEventListener('input',function(e){ if(e.target&&e.target.id==='ckName') ckWStat(); });
 window.ckClose=function(){ var o=document.getElementById('ckOv'); if(o) o.classList.remove('open'); document.body.style.overflow=''; };
 window.ckWC=function(){ var t=(document.getElementById('ckW')||{}).value||'', n=(t.trim().match(/\S+/g)||[]).length, W=CK&&CK.K.writing, el=document.getElementById('ckWc'); if(!el||!W) return;
   el.textContent=n+' words · target '+W.min+'–'+W.max; el.className='ck-wc'+(n<W.min?' lo':(n>W.max+30?' hi':' ok')); };
 function collect(){ var o=document.getElementById('ckOv'), a={};
   [].forEach.call(o.querySelectorAll('.ck-q input:checked'),function(r){ a[r.name]=+r.value; });
   var p=o.querySelector('input[name="ckPrompt"]:checked');
-  return {name:(document.getElementById('ckName').value||'').trim(),a:a,p:p?+p.value:null,w:(document.getElementById('ckW')||{}).value||''}; }
+  var nm=(document.getElementById('ckName').value||'').trim(), o=(p&&nm&&CK)?wsaved(wkeyOf(CK.wk,+p.value,nm)):{};
+  return {name:nm,a:a,p:p?+p.value:null,w:o.r2||o.r1||'',ws:o}; }
 window.ckSubmit=function(){ var K=CK.K, s=collect(), o=document.getElementById('ckOv');
   if(!s.name){ alert('Please write your name first.'); document.getElementById('ckName').focus(); return; }
   var parts={v:[0,K.vocab],g:[0,K.grammar],r:[0,K.reading.qs]}, miss=0;
@@ -11777,7 +11811,10 @@ window.ckSubmit=function(){ var K=CK.K, s=collect(), o=document.getElementById('
   s.score=score; s.tot=tot; s.t=Date.now(); try{ localStorage.setItem(skey(CK.wk),JSON.stringify(s)); }catch(e){}
   var W=K.writing, wn=(s.w.trim().match(/\S+/g)||[]).length;
   document.getElementById('ckRes').innerHTML='<div class="ck-score"><div class="big">'+score+' / '+tot+'</div><div>Vocabulary '+parts.v[0]+'/'+K.vocab.length+' · Grammar '+parts.g[0]+'/'+K.grammar.length+' · Reading '+parts.r[0]+'/'+K.reading.qs.length*MK.r+(miss?' · <b>'+miss+' unanswered</b>':'')+'</div>'
-    +(W?'<div style="margin-top:6px">✍ Writing: '+(s.p==null?'<b>no prompt chosen</b>':'Prompt '+(s.p+1))+' · '+wn+' words — your teacher will mark it out of 25 using the rubric.</div>':'')
+    +(W?(function(){ var o=s.ws||{}, m1=wtot(o,'m1'), m2=wtot(o,'m2'), m=m2!=null?m2:m1;
+        return '<div style="margin-top:6px">✍ Writing: '+(s.p==null?'<b>no prompt chosen</b>':'Prompt '+(s.p+1))+' · '+wn+' words'
+          +(m!=null?' · <b>'+m+'/10</b> (= '+(Math.round(m*25)/10)+'/25)'+(o.ai2||o.ai1?' from the AI feedback — your teacher confirms the final mark.':' — marked by your teacher.')
+            :(wn?' — click <b>✍ Write online · AI feedback</b> and then <b>✨ Get detailed AI feedback</b> for an instant mark.':' — not written yet: click <b>✍ Write online · AI feedback</b>.'))+'</div>'; })():'')
     +'<div style="margin-top:6px;font-size:.85rem;opacity:.85">Green = correct · red = check again · the correct option is underlined.</div></div>';
   document.getElementById('ckRes').scrollIntoView({behavior:'smooth'});
   try{ if(window.lgGet&&window.lgPut){ var c=CUR.cls, n=10+CK.wk, key='ck|'+CK.wk;
@@ -11803,7 +11840,11 @@ window.ckPDF=function(wk,keyOnly,withMine){ var K=find(wk), JP=J(); if(!K) retur
     doc.setFont('helvetica','bold'); doc.setFontSize(10);
     doc.text('Name:',M+3,y+7); doc.line(M+17,y+7.5,M+110,y+7.5); doc.text('Class:',M+115,y+7); doc.line(M+128,y+7.5,PW-M-3,y+7.5);
     doc.text('Date:',M+3,y+16); doc.line(M+15,y+16.5,M+70,y+16.5); doc.text('Score:',M+115,y+16); doc.setFont('helvetica','normal');
-    doc.text('______ / '+(objTot(K)+(W?MK.w:0)),M+129,y+16); y+=29; }
+    var tot=objTot(K)+(W?MK.w:0), sc='______';
+    if(mine&&mine.name){ doc.setFont('helvetica','normal'); doc.text(clean(mine.name),M+19,y+6.5); doc.text(clean(cls),M+130,y+6.5); doc.text(new Date().toLocaleDateString('en-GB'),M+17,y+15.5);
+      var sv=null; try{ sv=JSON.parse(localStorage.getItem(skey(wk))||'null'); }catch(e){} var O=mine.ws||{}, wm=wtot(O,'m2'); if(wm==null) wm=wtot(O,'m1');
+      if(sv&&sv.score!=null&&sv.name===mine.name) sc=String(sv.score+(wm!=null?Math.round(wm*25)/10:0)); }
+    doc.text(sc+' / '+tot,M+129,y+16); y+=29; }
   function items(list,start){ list.forEach(function(q,i){ var n=start+i; var ls=doc.splitTextToSize(clean(n+'. '+q.q),CW); need(ls.length*5+8);
       doc.setFont('helvetica','normal'); doc.setFontSize(10); ls.forEach(function(l){ doc.text(l,M,y); y+=4.8; });
       var ops=q.o.map(function(o,j){ return L3[j]+') '+o; }), cols=ops.length, AW=CW-4;
@@ -11838,6 +11879,30 @@ window.ckPDF=function(wk,keyOnly,withMine){ var K=find(wk), JP=J(); if(!K) retur
     W.prompts.forEach(function(p,i){ need(30); var bx=y-3.5; doc.rect(M,bx,4.5,4.5); if(mine&&mine.p===i){ doc.setFont('helvetica','bold'); doc.text('X',M+1,bx+3.6); }
       doc.setFont('helvetica','bold'); doc.text('Prompt '+(i+1),M+8,y); y+=5; para(p,10,'normal',8); y+=5; });
     y+=2; para('Plan your ideas here (optional):',9.5,'italic'); doc.setDrawColor(200); for(var k=0;k<8&&y<270;k++){ y+=8; doc.line(M,y,PW-M,y); }
+    if(mine&&(mine.ws||{}).r1!==undefined&&((mine.ws.r1||'').trim()||(mine.ws.r2||'').trim())){
+      var O=mine.ws, D=ckDef(K,wk,mine.p==null?0:mine.p), COLS5=['TC','Str','Voc','Gr','S&P'];
+      function strip(h){ var d=document.createElement('div'); d.innerHTML=String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|li|div|h3)>/gi,'\n'); return (d.textContent||'').replace(/\n{3,}/g,'\n\n').trim(); }
+      function draft(title,txt){ doc.addPage(); head(title); var n=wcount(txt); doc.setFont('helvetica','bold'); doc.setFontSize(10);
+        doc.text(clean('Name: '+(mine.name||'')+'    Prompt '+((mine.p||0)+1)+'    '+n+' words (target '+W.min+'–'+W.max+')'),M,y); y+=7;
+        doc.setFont('helvetica','normal'); doc.setFontSize(11); String(txt||'').split(/\n+/).forEach(function(par){ var ls=doc.splitTextToSize(clean(par),CW); ls.forEach(function(l){ need(7); doc.text(l,M,y); y+=6.2; }); y+=2.5; }); }
+      function marksRow(label,pre){ need(22); var bw=CW/6; doc.setDrawColor(76,29,149); doc.setLineWidth(.5);
+        doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.text(label,M,y); y+=2;
+        COLS5.concat(['Total /10']).forEach(function(c,k){ doc.rect(M+k*bw,y,bw,14); doc.setFontSize(8.5); doc.text(k<5?c+' /2':c,M+k*bw+bw/2,y+4.5,{align:'center'});
+          var v=k<5?O[pre+c]:wtot(O,pre); doc.setFontSize(11); doc.text(v===''||v==null?'–':String(v)+(k===5?'  (= '+(Math.round(v*25)/10)+'/25)':''),M+k*bw+bw/2,y+11,{align:'center'}); });
+        doc.setLineWidth(.3); y+=20; }
+      function box(label,txt){ if(!String(txt||'').trim()) return; need(14); doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.text(clean(label),M,y); y+=5; para(txt,9.5,'normal'); y+=2; }
+      draft('Writing · 1st draft (student response)',O.r1);
+      if(O.aiH1){ y+=4; secH('AI feedback (Gemini) · first draft'); para(strip(O.aiH1),9); }
+      doc.addPage(); head('Writing · rubric, marks & teacher comments');
+      secH('Writing rubric'); D.rubric.forEach(function(r){ para(r[0]+' – '+r[1]+' (/2): '+r[2],9); y+=1; }); para('Level guide per criterion: 2 = fully met · 1 = partly met · 0 = not met. Total /10 (× 2.5 = /25).',8.5,'italic'); y+=3;
+      secH('Marks'); marksRow('First draft','m1'); if(wtot(O,'m2')!=null) marksRow('Final draft','m2');
+      secH('Teacher comment'); box('Strengths',[O.s1,O.s2].filter(Boolean).map(function(x,i){ return (i+1)+'. '+x; }).join('\n')); box('Weaknesses',[O.w1,O.w2].filter(Boolean).map(function(x,i){ return (i+1)+'. '+x; }).join('\n'));
+      box('Overall feedback toward the final draft',O.fb); box('Peer review',O.peer); box('Final draft comment',O.c2);
+      if(O.flag1||O.flag2) box('Integrity check',[O.flag1,O.flag2].filter(Boolean).join(' '));
+      if((O.r2||'').trim()){ draft('Writing · final / 2nd draft',O.r2); if(O.aiH2){ y+=4; secH('AI feedback (Gemini) · final draft'); para(strip(O.aiH2),9); }
+        var ck=[]; for(var q=0;q<10;q++) if(O['ck'+q]) ck.push(String.fromCharCode(97+q)); if(ck.length){ y+=3; para('Student checklist ticked: '+ck.join(', '),9,'italic'); } }
+      else { doc.addPage(); head('Writing · final / 2nd draft'); doc.setDrawColor(205); for(y=30;y<280;y+=8.5) doc.line(M,y,PW-M,y); }
+    } else {
     doc.addPage(); head('Writing · page 2 · rubric & marking');
     secH('Writing rubric');
     var cx=[M,M+42,PW-M-18,PW-M]; doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.setFillColor(245,243,255); doc.rect(M,y-4.5,CW,7,'F');
@@ -11860,6 +11925,7 @@ window.ckPDF=function(wk,keyOnly,withMine){ var K=find(wk), JP=J(); if(!K) retur
     lined('Writing · page 3 · student response / 1st draft',ls.slice(0,per));
     lined('Writing · page 4 · 1st draft (continued)',ls.slice(per,per*2));
     lined('Writing · page 5 · final / 2nd draft',[]);
+    }
   }
   foot();
   var nm='Checkpoint_Week'+wk+'_'+cls.replace(/[^A-Za-z0-9]+/g,'_')+(keyOnly?'_KEY':(withMine?'_Writing_'+((mine&&mine.name)||'student').replace(/\s+/g,'_'):''));
@@ -11879,6 +11945,7 @@ var css=''
 +'#ckW{width:100%;font:inherit;line-height:1.7;padding:10px;border-radius:10px;border:1px solid #c4b5fd}.ck-wc{font-size:.82rem;font-weight:700;margin-top:4px}.ck-wc.lo{color:#b45309}.ck-wc.ok{color:#15803d}.ck-wc.hi{color:#b91c1c}'
 +'.ck-rub{width:100%;border-collapse:collapse;margin-top:8px;font-size:.88rem}.ck-rub td,.ck-rub th{border:1px solid #ddd6fe;padding:6px 8px;text-align:left}.ck-rub th{background:#f5f3ff}.ck-bands{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:.78rem}.ck-bands span{background:#f8fafc;border-radius:999px;padding:2px 10px}'
 +'.ck-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ck-score{margin-top:14px;background:#ecfdf5;border:1px solid #86efac;border-radius:14px;padding:14px;text-align:center}.ck-score .big{font-size:2rem;font-weight:900;color:#15803d}'
++'.ck-wsheet{margin-top:12px;background:#f5f3ff;border:1px dashed #a78bfa;border-radius:12px;padding:12px}.ck-wstat{margin-left:10px;font-size:.88rem;color:#4c1d95}.ck-whint{font-size:.8rem;color:#64748b;margin-top:6px}'
 +'.ck-w{background:#fde68a;color:#78350f;border-radius:999px;padding:1px 8px;font-size:.7rem;margin-left:4px}';
 var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 })();
